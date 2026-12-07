@@ -44,11 +44,15 @@
   .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7}
   .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
   .split .excl{color:#6b7a91}
+  .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
+  .consent a{color:var(--accent);text-decoration:underline}
 
   .formwrap{padding:36px 40px 44px}
   .formwrap h3{margin:0 0 18px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
   .radios{display:flex;gap:24px;margin-bottom:16px;font-size:14px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:620px){.row3{grid-template-columns:1fr}}
   input[type=text],input[type=email],textarea{
     width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:#fbfdff}
   input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
@@ -93,7 +97,7 @@
       <h2 data-i18n="heroTitle">Beraterin für emotionale Gesundheit</h2>
       <p class="lead" data-i18n="heroLead">mit Schwerpunkt Schematherapie</p>
       <p data-i18n="heroP1">Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
-      <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine Weiterbildung in <span class="ph">[Schematherapie]</span>. Einzelsitzungen biete ich auch online an.</p>
+      <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.</p>
       <div class="cta">
         <button type="button" class="btn primary" id="btnKennenlern" data-i18n="btnIntro">Kennenlerngespräch buchen</button>
         <button type="button" class="btn secondary" id="btnBeratung" data-i18n="btnSession">Beratungstermin buchen</button>
@@ -118,7 +122,7 @@
     <div>
       <h3 data-i18n="wannH">Wann eine Beratung nicht passt</h3>
       <ul class="excl">
-        <li data-i18n="excl1">Akute Krise / Suizidgedanken (Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</li>
+        <li data-i18n="excl1">Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span></li>
         <li data-i18n="excl2">Psychotische Erkrankungen (z. B. Schizophrenie)</li>
         <li data-i18n="excl3">Akute psychische Erkrankungen ohne ärztliche Freigabe</li>
         <li data-i18n="excl4">Akute Essstörungen</li>
@@ -135,9 +139,10 @@
         <label><input type="radio" name="art" value="intro" checked> <span data-i18n="radio1">Kennenlerngespräch (kostenlos)</span></label>
         <label><input type="radio" name="art" value="session"> <span data-i18n="radio2pre">Einzelberatung (</span><span class="ph">[Betrag]</span> €)</label>
       </div>
-      <div class="row2">
-        <input type="text" id="fVorname" data-i18n-ph="phVorname" placeholder="Vorname">
-        <input type="email" id="fEmail" data-i18n-ph="phEmail" placeholder="E-Mail-Adresse">
+      <div class="row3">
+        <input type="text" id="fVorname" required data-i18n-ph="phVorname" placeholder="Vorname *">
+        <input type="email" id="fEmail" required data-i18n-ph="phEmail" placeholder="E-Mail-Adresse *">
+        <input type="tel" id="fTelefon" data-i18n-ph="phTelefon" placeholder="Telefon (optional)">
       </div>
       <textarea id="fThema" maxlength="150" data-i18n-ph="phThema" placeholder="Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)"></textarea>
       <div class="times">
@@ -148,7 +153,7 @@
       </div>
       <label class="consent">
         <input type="checkbox" id="fConsent">
-        <span data-i18n="consentTxt">Ich habe die Bedingungen (Zahlungs- und 24-Stunden-Absageregelung) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
+        <span data-i18n="consentTxt">Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
       </label>
       <div class="err" id="formErr" data-i18n="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
       <div class="formfoot">
@@ -167,7 +172,7 @@
       </svg>
       © 2026 Edita Švarcaitė
     </div>
-    <div><a data-i18n="impressum">Impressum</a><a data-i18n="datenschutz">Datenschutz</a></div>
+    <div><a href="../impressum.html" data-i18n="impressum">Impressum</a><a href="../datenschutz.html" data-i18n="datenschutz">Datenschutz</a></div>
   </footer>
 </div>
 
@@ -178,7 +183,7 @@ const I18N = {
     heroTitle:"Beraterin für emotionale Gesundheit",
     heroLead:"mit Schwerpunkt Schematherapie",
     heroP1:"Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.",
-    heroP2:'Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine Weiterbildung in <span class="ph">[Schematherapie]</span>. Einzelsitzungen biete ich auch online an.',
+    heroP2:'Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.',
     btnIntro:"Kennenlerngespräch buchen",
     btnSession:"Beratungstermin buchen",
     formateH:"Formate und Honorar",
@@ -189,7 +194,7 @@ const I18N = {
     hinweis1:"Zahlung per Überweisung vor dem Termin.",
     hinweis2:"Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.",
     wannH:"Wann eine Beratung nicht passt",
-    excl1:"Akute Krise / Suizidgedanken (Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)",
+    excl1:'Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
     excl2:"Psychotische Erkrankungen (z. B. Schizophrenie)",
     excl3:"Akute psychische Erkrankungen ohne ärztliche Freigabe",
     excl4:"Akute Essstörungen",
@@ -198,12 +203,13 @@ const I18N = {
     terminH:"Terminanfrage",
     radio1:"Kennenlerngespräch (kostenlos)",
     radio2pre:"Einzelberatung (",
-    phVorname:"Vorname",
-    phEmail:"E-Mail-Adresse",
+    phVorname:"Vorname *",
+    phEmail:"E-Mail-Adresse *",
+    phTelefon:"Telefon (optional)",
     phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
     zeitLabel:"Bevorzugte Zeit (MEZ):",
     vormittags:"Vormittags", nachmittags:"Nachmittags", abends:"Abends",
-    consentTxt:'Ich habe die Bedingungen (Zahlungs- und 24-Stunden-Absageregelung) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
+    consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
     formOk:"Danke! Dies ist ein Entwurf – die Anfrage wurde nicht wirklich verschickt.",
@@ -234,8 +240,9 @@ const I18N = {
     terminH:"Registracija",
     radio1:"Pažintinis pokalbis (nemokamas)",
     radio2pre:"Individuali konsultacija (",
-    phVorname:"Vardas",
-    phEmail:"El. pašto adresas",
+    phVorname:"Vardas *",
+    phEmail:"El. pašto adresas *",
+    phTelefon:"Telefonas (neprivaloma)",
     phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
     zeitLabel:"Pageidaujamas laikas (CET):",
     vormittags:"Ryte", nachmittags:"Popiet", abends:"Vakare",
