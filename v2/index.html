@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Edita Švarcaitė – Website Entwurf V2 (Einzelseite)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+  :root{
+    --navy:#1e3554; --ink:#3a4a63; --mist:#eef3f9; --mist2:#e4ecf6;
+    --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--mist);}
+  .banner{background:#fff7e0;color:#6b5000;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid #f0dca0}
+  .page{max-width:900px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 40px rgba(30,53,84,.06)}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:34px;height:34px}
+  .brand .name{font-weight:300;font-size:19px;color:var(--navy);letter-spacing:.2px}
+  .langsw{display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
+  .langsw span{cursor:pointer;opacity:.45}
+  .langsw span.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+  .hero{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:44px 40px 36px;align-items:start}
+  .photo{width:220px;height:260px;border-radius:10px;background:linear-gradient(160deg,var(--mist2),var(--mist));
+         display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:12px;text-align:center;
+         border:1px dashed var(--line)}
+  .hero h2{margin:0 0 6px;font-weight:500;font-size:14px;color:var(--accent);text-transform:none}
+  .hero .lead{font-weight:300;font-size:15px;color:#6b7a91;margin:0 0 14px}
+  .hero p{font-size:15px;line-height:1.65;margin:0 0 12px}
+  .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.secondary{background:var(--mist2);color:var(--navy)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .split > div{padding:30px 40px}
+  .split > div:first-child{border-right:1px solid var(--line)}
+  .split h3{margin:0 0 14px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
+  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7}
+  .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
+  .split .excl{color:#6b7a91}
+
+  .formwrap{padding:36px 40px 44px}
+  .formwrap h3{margin:0 0 18px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
+  .radios{display:flex;gap:24px;margin-bottom:16px;font-size:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  input[type=text],input[type=email],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:#fbfdff}
+  textarea{resize:vertical;min-height:54px}
+  .times{display:flex;gap:18px;font-size:14px;margin:4px 0 16px}
+  .consent{font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 20px}
+  .consent input{margin-right:8px}
+
+  footer{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-top:1px solid var(--line);font-size:12.5px;color:#8291a6}
+  footer a{color:#8291a6;text-decoration:none;margin-left:14px}
+  .ph{color:#b7c3d4;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung.</div>
+
+<div class="page">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#1e3554" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#1e3554" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="6" fill="#1e3554"/>
+      </svg>
+      <div class="name">Edita Švarcaitė</div>
+    </div>
+    <div class="langsw"><span class="on">LT</span><span>DE</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="photo">Porträtfoto</div>
+    <div>
+      <h2>Heilpraktikerin für Psychotherapie</h2>
+      <p class="lead">mit Schwerpunkt <span class="ph">[Schwerpunkt – z. B. Schematherapie]</span></p>
+      <p>Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
+      <p>Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine Weiterbildung in <span class="ph">[Schematherapie]</span>. Einzelsitzungen biete ich auch online an.</p>
+      <div class="cta">
+        <span class="btn primary">Kennenlerngespräch buchen</span>
+        <span class="btn secondary">Beratungstermin buchen</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h3>Formate und Honorar</h3>
+      <ul>
+        <li>Kennenlerngespräch (15–20 Min.) – kostenlos</li>
+        <li>Einzelsitzung (50 Min.) – <span class="ph">[Betrag]</span> €</li>
+      </ul>
+      <p class="note"><strong>Praktische Hinweise:</strong><br>
+      Zahlung per Überweisung vor dem Termin.<br>
+      Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.</p>
+    </div>
+    <div>
+      <h3>Wann eine Beratung nicht passt</h3>
+      <ul class="excl">
+        <li>Akute Krise / Suizidgedanken (Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</li>
+        <li>Psychotische Erkrankungen (z. B. Schizophrenie)</li>
+        <li>Akute psychische Erkrankungen ohne ärztliche Freigabe</li>
+        <li>Akute Essstörungen</li>
+        <li>Demenz / kognitive Störungen</li>
+        <li>Aktive Suchterkrankungen</li>
+        <li>Nur Einzelberatung für Erwachsene (ab 18 Jahren)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="formwrap">
+    <h3>Terminanfrage</h3>
+    <div class="radios">
+      <label><input type="radio" name="art" checked> Kennenlerngespräch (kostenlos)</label>
+      <label><input type="radio" name="art"> Einzelberatung (<span class="ph">[Betrag]</span> €)</label>
+    </div>
+    <div class="row2">
+      <input type="text" placeholder="Vorname">
+      <input type="email" placeholder="E-Mail-Adresse">
+    </div>
+    <textarea placeholder="Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)"></textarea>
+    <div class="times">
+      Bevorzugte Zeit (MEZ):
+      <label><input type="checkbox"> Vormittags</label>
+      <label><input type="checkbox"> Nachmittags</label>
+      <label><input type="checkbox"> Abends</label>
+    </div>
+    <label class="consent">
+      <input type="checkbox">
+      Ich habe die Bedingungen (Zahlungs- und 24-Stunden-Absageregelung) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.
+    </label>
+    <span class="btn primary">Anfrage senden</span>
+  </section>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="6" fill="#8291a6"/>
+      </svg>
+      © 2026 Edita Švarcaitė
+    </div>
+    <div><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </footer>
+</div>
+
+</body>
+</html>
