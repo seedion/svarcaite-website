@@ -73,7 +73,7 @@
 </head>
 <body>
 
-<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage (noch kein direkter Versand ohne E-Mail-Programm).</div>
+<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
 
 <div class="page">
   <header>
@@ -279,7 +279,11 @@ function selectArtAndScroll(value){
 document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
 document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
 
-const PRAXIS_EMAIL = 'edita@svarcaite.de';
+// TESTMODUS: Empfänger/CC auf Test-Adressen gesetzt. Für den Live-Betrieb
+// PRAXIS_EMAIL wieder auf 'edita@svarcaite.de' setzen und TEST_MODE auf false.
+const TEST_MODE = true;
+const PRAXIS_EMAIL = TEST_MODE ? 'edituka@gmail.com' : 'edita@svarcaite.de';
+const TEST_CC = 'wolframklug@gmail.com';
 
 document.getElementById('anfrageForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -307,9 +311,10 @@ document.getElementById('anfrageForm').addEventListener('submit', function(e){
   const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]:checked'))
     .map(cb => cb.closest('label').textContent.trim()).join(', ') || '–';
 
-  const subject = `Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
+  const subjectPrefix = TEST_MODE ? '[TEST] ' : '';
+  const subject = `${subjectPrefix}Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
   const body =
-`Art: ${artLabel}
+`${TEST_MODE ? 'DIES IST EIN TEST – keine echte Terminanfrage.\n\n' : ''}Art: ${artLabel}
 Vorname: ${vor.value.trim()}
 E-Mail: ${mail.value.trim()}
 Telefon: ${tel.value.trim() || '–'}
@@ -318,7 +323,8 @@ Bevorzugte Zeit: ${zeiten}
 Thema:
 ${thema.value.trim() || '–'}`;
 
-  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const ccParam = TEST_MODE ? `&cc=${encodeURIComponent(TEST_CC)}` : '';
+  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}${ccParam}&body=${encodeURIComponent(body)}`;
   window.location.href = mailtoLink;
 
   ok.classList.add('show');
