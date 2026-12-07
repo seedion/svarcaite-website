@@ -73,7 +73,7 @@
 </head>
 <body>
 
-<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung. Formular sendet noch nicht wirklich (kein Server angebunden).</div>
+<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage (noch kein direkter Versand ohne E-Mail-Programm).</div>
 
 <div class="page">
   <header>
@@ -159,7 +159,7 @@
       <div class="formfoot">
         <button type="submit" class="btn primary" data-i18n="sendBtn">Anfrage senden</button>
       </div>
-      <div class="ok" id="formOk" data-i18n="formOk">Danke! Dies ist ein Entwurf – die Anfrage wurde nicht wirklich verschickt.</div>
+      <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.</div>
     </form>
   </section>
 
@@ -212,7 +212,7 @@ const I18N = {
     consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
-    formOk:"Danke! Dies ist ein Entwurf – die Anfrage wurde nicht wirklich verschickt.",
+    formOk:'Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.',
     impressum:"Impressum", datenschutz:"Datenschutz"
   },
   lt: {
@@ -249,7 +249,7 @@ const I18N = {
     consentTxt:'Perskaičiau sąlygas (apmokėjimo ir 24 valandų atšaukimo tvarką) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada konsultacija netinka" nurodytų priežasčių.',
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
-    formOk:"Ačiū! Tai yra maketas – užklausa iš tikrųjų nebuvo išsiųsta.",
+    formOk:'Ačiū! Jūsų el. pašto programa turėjo atsidaryti su iš anksto užpildyta užklausa – prašome ten paspausti „Siųsti".',
     impressum:"Teisinė informacija", datenschutz:"Duomenų apsauga"
   }
 };
@@ -279,10 +279,14 @@ function selectArtAndScroll(value){
 document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
 document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
 
+const PRAXIS_EMAIL = 'edita@svarcaite.de';
+
 document.getElementById('anfrageForm').addEventListener('submit', function(e){
   e.preventDefault();
   const vor = document.getElementById('fVorname');
   const mail = document.getElementById('fEmail');
+  const tel = document.getElementById('fTelefon');
+  const thema = document.getElementById('fThema');
   const consent = document.getElementById('fConsent');
   const err = document.getElementById('formErr');
   const ok = document.getElementById('formOk');
@@ -297,6 +301,26 @@ document.getElementById('anfrageForm').addEventListener('submit', function(e){
     return;
   }
   err.classList.remove('show');
+
+  const art = this.querySelector('input[name="art"]:checked');
+  const artLabel = art && art.value === 'session' ? 'Einzelberatung' : 'Kennenlerngespräch';
+  const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]:checked'))
+    .map(cb => cb.closest('label').textContent.trim()).join(', ') || '–';
+
+  const subject = `Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
+  const body =
+`Art: ${artLabel}
+Vorname: ${vor.value.trim()}
+E-Mail: ${mail.value.trim()}
+Telefon: ${tel.value.trim() || '–'}
+Bevorzugte Zeit: ${zeiten}
+
+Thema:
+${thema.value.trim() || '–'}`;
+
+  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+
   ok.classList.add('show');
   this.querySelectorAll('input,textarea,button[type=submit]').forEach(el=> el.disabled = true);
 });
