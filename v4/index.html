@@ -58,9 +58,8 @@
   h2{margin:0 0 36px;font-weight:300;font-size:56px;line-height:1.15;color:var(--navy)}
   p{font-size:18px;line-height:1.8;margin:0 0 18px}
 
-  .about{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
-  .photo{width:220px;height:270px;border-radius:12px;background:linear-gradient(160deg,var(--mist2),#fff);
-    display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;border:1px dashed #b9c6d8}
+  .about{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+  .photo{width:260px;height:320px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 10px 30px rgba(30,53,84,.12)}
   .about .cta{display:inline-grid;grid-template-columns:1fr;gap:14px;margin-top:30px}
   .about .cta .btn{width:100%;text-align:center}
   .about .btn{padding:16px 28px;font-size:16px}
@@ -120,7 +119,7 @@
     .hero{padding:70px 0 80px}
     .hero h1{font-size:48px}.hero .role{font-size:26px}.hero .claim{font-size:28px}.hero .lead{font-size:18px}
     h2{font-size:40px} section.band{padding:72px 0}
-    .about{grid-template-columns:1fr}.photo{width:100%;max-width:260px}
+    .about{grid-template-columns:1fr}.photo{width:100%;max-width:300px;height:auto;aspect-ratio:260/320}
     .row3{grid-template-columns:1fr}
   }
   @media(max-width:520px){
@@ -197,7 +196,7 @@
       <p class="eyebrow" data-i18n="eyAbout">Über mich</p>
       <h2 data-i18n="hAbout">Über mich</h2>
       <div class="about">
-        <div class="photo" data-i18n="photo">Porträtfoto</div>
+        <img class="photo" src="img/edita-svarcaite.jpg" srcset="img/edita-svarcaite.jpg 520w, img/edita-svarcaite@2x.jpg 1040w" sizes="(max-width:900px) 300px, 260px" width="260" height="320" alt="Edita Švarcaitė" loading="lazy">
         <div>
           <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland …</p>
           <div class="cta">
