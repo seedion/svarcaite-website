@@ -69,14 +69,28 @@
   ul.clean li:first-child{border-top:1px solid var(--line)}
   .note{font-size:16px;color:var(--muted);line-height:1.8}
   .note strong{color:var(--navy);font-weight:500}
-  .excl > p{font-size:18px}
-  .excl ul.clean li{font-size:17px;line-height:1.7}
-  .excl ul.help{margin:10px 0 2px;padding-left:20px}
-  .excl ul.help li{border:0;padding:3px 0;font-size:16px}
-  .excl ul.help li:first-child{border:0}
-  .excl .pn{display:block;font-size:15px;color:var(--muted);margin-top:6px}
-  .excl a{color:var(--accent)}
-  .excl strong{font-weight:500;color:var(--navy);white-space:nowrap}
+  .h2sub{display:block;font-size:22px;font-weight:400;color:var(--muted);margin-top:14px;letter-spacing:0}
+  #hinweise .inner{max-width:900px}
+  .xintro{font-size:18px;max-width:760px}
+  .crisis{margin:34px 0 40px;background:#fbf5ee;border:1px solid #eedfcc;border-left:5px solid #c9874a;border-radius:12px;padding:28px 30px}
+  .crisis h3{margin:0 0 10px;font-size:22px;font-weight:500;color:var(--navy)}
+  .crisis p{font-size:16.5px;margin:0 0 18px}
+  .tels{display:grid;gap:10px}
+  .telrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;font-size:15.5px}
+  .telrow > span{flex:1 1 260px;color:var(--ink)}
+  .telrow > span a{color:var(--accent)}
+  a.tel{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;
+    font-weight:500;font-size:16px;letter-spacing:.03em;white-space:nowrap}
+  a.tel:hover{background:var(--accent)}
+  .xgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .xcard{background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:24px 24px 22px}
+  .xcard h3{margin:0 0 10px;font-size:18px;font-weight:500;color:var(--navy);padding-left:30px;position:relative}
+  .xcard h3::before{content:"";position:absolute;left:0;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;
+    border:2px solid #9aabc2;background:linear-gradient(45deg,transparent 45%,#9aabc2 45%,#9aabc2 55%,transparent 55%)}
+  .xcard p{font-size:15.5px;line-height:1.7;margin:0}
+  .xcard .okay{margin-top:14px;padding-top:12px;border-top:1px dashed #c9d5e4;font-size:14.5px;color:var(--muted)}
+  .xcard .okay span{display:block;font-weight:500;color:#3d7a5a;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  @media(max-width:760px){.xgrid{grid-template-columns:1fr}.crisis{padding:22px 20px}}
 
   /* Formular */
   form{margin-top:8px}
@@ -93,7 +107,9 @@
   .topts label{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;
     padding:13px 14px;font-size:15px;line-height:1.4;cursor:pointer}
   .topts label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .topts input{margin:2px 0 0;flex-shrink:0}
+  .topts input{margin:3px 0 0;flex-shrink:0}
+  .topts .t1{display:block;white-space:nowrap}
+  .topts .t2{display:block;color:var(--muted);font-size:14px;margin-top:2px}
   @media(max-width:700px){.topts{grid-template-columns:1fr}}
   /* Menü: Breite bleibt beim Sprachwechsel gleich */
   .stack{display:inline-grid}
@@ -275,17 +291,7 @@ const I18N = {
   de: {
     radio2:`Einzelberatung (80 €)`,
     li2:`Einzelsitzung (50 Min.) – 80 €`,
-    exclBlock:`<p>Meine Beratung mit der Methode der Schematherapie richtet sich an Erwachsene, die sich im Alltag derzeit stabil genug fühlen, um in Ruhe über ihre Gefühle und Verhaltensmuster nachzudenken und daran zu arbeiten. Ich berate derzeit nicht in folgenden Fällen:</p>
-<ul class="clean">
-<li>Sie befinden sich in einer akuten emotionalen Krise oder haben Suizidgedanken – meine Beratung ist kein Notfallangebot. Wenn Sie sich gerade nicht sicher fühlen oder Suizidgedanken haben, wenden Sie sich bitte sofort an:
-<ul class="help"><li>den Notruf <strong>112</strong></li><li>die TelefonSeelsorge (rund um die Uhr, kostenlos): <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong></li></ul></li>
-<li>Sie haben eine ärztlich diagnostizierte Erkrankung aus dem psychotischen Spektrum (z. B. Schizophrenie, schizoaffektive Störung oder psychotische Episoden) – in diesen Fällen wird die Schematherapie nicht angewendet, und eine fachärztlich-psychiatrische Behandlung ist nötig.</li>
-<li>Sie haben eine andere akute psychische Erkrankung (z. B. schwere Depression, bipolare Störung), die eine aktive medizinische Behandlung erfordert.<span class="pn">Hinweis: Ist der Zustand stabil und stimmt die behandelnde Psychiaterin bzw. der behandelnde Psychiater zu, ist eine begleitende Unterstützung auf dem Weg der Genesung mit Schematherapie möglich.</span></li>
-<li>Sie haben eine akute Essstörung (z. B. Anorexie, Bulimie), die ärztlich überwacht werden muss.<span class="pn">Ist der Zustand stabil und stimmt die behandelnde Ärztin bzw. der behandelnde Arzt zu, ist eine Begleitung auf dem Weg der Genesung möglich.</span></li>
-<li>Sie leiden an Demenz oder anderen ausgeprägten Gedächtnis- oder Aufmerksamkeitsstörungen, die es schwer machen, sich zu konzentrieren und kontinuierlich mit den eigenen Erfahrungen zu arbeiten.</li>
-<li>Sie konsumieren derzeit Alkohol, Drogen oder Beruhigungsmittel ohne ärztliche Begleitung (bei aktiver Abhängigkeit) – für die Arbeit mit Schemata sind Nüchternheit und Stabilität nötig.</li>
-<li>Sie suchen eine Paar-, Familien- oder Kinder- und Jugendberatung – ich arbeite ausschließlich einzeln mit Erwachsenen (ab 18 Jahren).</li>
-</ul>`,
+    exclBlock:`<p class="xintro">Meine Beratung mit der Methode der Schematherapie richtet sich an Erwachsene, die sich im Alltag derzeit stabil genug fühlen, um in Ruhe über ihre Gefühle und Verhaltensmuster nachzudenken und daran zu arbeiten. In folgenden Fällen berate ich derzeit nicht:</p><div class="crisis"><h3>Akute Krise oder Suizidgedanken?</h3><p>Meine Beratung ist kein Notfallangebot. Wenn Sie sich gerade nicht sicher fühlen oder Suizidgedanken haben, wenden Sie sich bitte sofort an:</p><div class="tels"><div class="telrow"><span>Notruf</span><a class="tel" href="tel:112">112</a></div><div class="telrow"><span>TelefonSeelsorge – rund um die Uhr, kostenlos</span><a class="tel" href="tel:+498001110111">0800 111 0 111</a><a class="tel" href="tel:+498001110222">0800 111 0 222</a></div></div></div><div class="xgrid"><div class="xcard"><h3>Psychotische Erkrankungen</h3><p>Eine ärztlich diagnostizierte Erkrankung aus dem psychotischen Spektrum (z. B. Schizophrenie, schizoaffektive Störung oder psychotische Episoden). Hier wird die Schematherapie nicht angewendet – eine fachärztlich-psychiatrische Behandlung ist nötig.</p></div><div class="xcard"><h3>Akute psychische Erkrankungen</h3><p>Eine andere akute psychische Erkrankung (z. B. schwere Depression, bipolare Störung), die eine aktive medizinische Behandlung erfordert.</p><p class="okay"><span>Begleitend möglich</span>Ist der Zustand stabil und stimmt die behandelnde Psychiaterin bzw. der behandelnde Psychiater zu, ist eine begleitende Unterstützung auf dem Weg der Genesung möglich.</p></div><div class="xcard"><h3>Akute Essstörungen</h3><p>Eine akute Essstörung (z. B. Anorexie, Bulimie), die ärztlich überwacht werden muss.</p><p class="okay"><span>Begleitend möglich</span>Ist der Zustand stabil und stimmt die behandelnde Ärztin bzw. der behandelnde Arzt zu, ist eine Begleitung auf dem Weg der Genesung möglich.</p></div><div class="xcard"><h3>Demenz und Gedächtnisstörungen</h3><p>Demenz oder andere ausgeprägte Gedächtnis- oder Aufmerksamkeitsstörungen, die es schwer machen, sich zu konzentrieren und kontinuierlich mit den eigenen Erfahrungen zu arbeiten.</p></div><div class="xcard"><h3>Aktive Abhängigkeit</h3><p>Aktueller Konsum von Alkohol, Drogen oder Beruhigungsmitteln ohne ärztliche Begleitung. Für die Arbeit mit Schemata sind Nüchternheit und Stabilität nötig.</p></div><div class="xcard"><h3>Paare, Familien, Kinder</h3><p>Ich arbeite ausschließlich einzeln mit Erwachsenen (ab 18 Jahren) – keine Paar-, Familien- oder Kinder- und Jugendberatung.</p></div></div>`,
     navAbout:"Über mich", navOffer:"Angebot", navNote:"Hinweise", navBook:"Termin",
     eyAbout:"Über mich", hAbout:"Über mich", eyOffer:"Angebot", eyNote:"Wichtig", eyBook:"Kontakt",
     heroCta:"Termin anfragen",
@@ -302,7 +308,7 @@ const I18N = {
     hinweiseH:"Praktische Hinweise:",
     hinweis1:"Zahlung per Überweisung vor dem Termin.",
     hinweis2:"Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.",
-    wannH:`Wann meine Beratung nicht passt (andere Hilfe ist nötig)`,
+    wannH:`Wann meine Beratung nicht passt<span class="h2sub">Hier ist andere Hilfe nötig</span>`,
     terminH:"Terminanfrage",
     radio1:"Kennenlerngespräch (kostenlos)",
     phVorname:"Vorname *",
@@ -310,7 +316,7 @@ const I18N = {
     phTelefon:"Telefon (optional)",
     phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
     zeitLabel:"Bevorzugte Zeit (MEZ):",
-    vormittags:`Werktags vormittags (bis 12:00)`, nachmittags:"Werktags tagsüber (12:00–17:00)", abends:"Werktags abends (ab 17:00)",
+    vormittags:`<span class="t1">Werktags vormittags</span> <span class="t2">bis 12:00</span>`, nachmittags:`<span class="t1">Werktags tagsüber</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Werktags abends</span> <span class="t2">ab 17:00</span>`,
     consentTxt:`Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann meine Beratung nicht passt“ genannten Gründe auf mich zutrifft.`,
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
@@ -320,17 +326,7 @@ const I18N = {
   lt: {
     radio2:`Individuali konsultacija (80 €)`,
     li2:`Individuali sesija (50 min.) – 80 €`,
-    exclBlock:`<p>Nuotolinis konsultavimas schemų terapijos metodu yra skirtas suaugusiesiems, kurie šiuo metu jaučiasi pakankamai stabilūs kasdienybėje, kad galėtų ramiai reflektuoti ir dirbti su savo emocijomis bei elgesio modeliais. Šiuo metu nekonsultuoju, jei:</p>
-<ul class="clean">
-<li>Išgyvenate ūmią emocinę krizę arba turite ketinimų nusižudyti – nuotolinės konsultacijos nėra skubios pagalbos priemonė. Jei šiuo metu jaučiatės nesaugiai ar kyla savižudybės ketinimų, nedelsdami kreipkitės skubios pagalbos:
-<ul class="help"><li>Skubios pagalbos tarnybų numeriu <strong>112</strong></li><li>Į visą parą veikiančią emocinės paramos liniją „Vilties linija“ – tel. <strong>116 123</strong> (daugiau pagalbos kontaktų Lietuvoje rasite svetainėje <a href="https://pagalbasau.lt" target="_blank" rel="noopener">pagalbasau.lt</a>)</li><li>Jei gyvenate Vokietijoje – „TelefonSeelsorge“ (visą parą, nemokamai): tel. <strong>0800 111 0 111</strong> arba <strong>0800 111 0 222</strong></li></ul></li>
-<li>Turite gydytojo diagnozuotą psichozinio spektro sutrikimą (pvz., šizofreniją, šizoafektinį sutrikimą ar patiriate psichozės epizodus) – šiais atvejais schemų terapijos metodas netaikomas ir reikalinga specializuota gydytojo psichiatro priežiūra.</li>
-<li>Turite kitą paūmėjusį psichikos sutrikimą (pvz., sunkios formos depresiją, bipolinį sutrikimą), reikalaujantį aktyvaus medicininio gydymo.<span class="pn">Pastaba: kai būklė yra stabilizuota ir gydantis gydytojas psichiatras pritaria, emocinis palydėjimas sveikimo kelyje schemų terapijos metodu yra galimas.</span></li>
-<li>Susiduriate su ūmiu valgymo sutrikimu (pvz., anoreksija, bulimija), reikalaujančiu medicininio stebėjimo.<span class="pn">Jei būklė stabilizuota ir gydantis gydytojas pritaria – galimas palydėjimas sveikimo kelyje.</span></li>
-<li>Yra nustatyta demencija ar kiti ryškūs atminties bei dėmesio sutrikimai, dėl kurių sudėtinga susikaupti ir nuosekliai dirbti su savo patirtimi.</li>
-<li>Šiuo metu vartojate alkoholį, narkotines medžiagas ar raminamuosius vaistus be gydytojo priežiūros (aktyvios priklausomybės atveju) – darbui su schemomis būtinas blaivumas ir stabilumas.</li>
-<li>Ieškote porų, šeimos ar vaikų ir paauglių konsultavimo – dirbu tik individualiai su suaugusiaisiais (nuo 18 metų).</li>
-</ul>`,
+    exclBlock:`<p class="xintro">Nuotolinis konsultavimas schemų terapijos metodu yra skirtas suaugusiesiems, kurie šiuo metu jaučiasi pakankamai stabilūs kasdienybėje, kad galėtų ramiai reflektuoti ir dirbti su savo emocijomis bei elgesio modeliais. Šiuo metu nekonsultuoju, jei:</p><div class="crisis"><h3>Ūmi krizė ar savižudybės ketinimai?</h3><p>Nuotolinės konsultacijos nėra skubios pagalbos priemonė. Jei šiuo metu jaučiatės nesaugiai ar kyla savižudybės ketinimų, nedelsdami kreipkitės skubios pagalbos:</p><div class="tels"><div class="telrow"><span>Skubios pagalbos tarnybos</span><a class="tel" href="tel:112">112</a></div><div class="telrow"><span>„Vilties linija“ – visą parą (daugiau kontaktų: <a href="https://pagalbasau.lt" target="_blank" rel="noopener">pagalbasau.lt</a>)</span><a class="tel" href="tel:116123">116 123</a></div><div class="telrow"><span>Vokietijoje: „TelefonSeelsorge“ – visą parą, nemokamai</span><a class="tel" href="tel:+498001110111">0800 111 0 111</a><a class="tel" href="tel:+498001110222">0800 111 0 222</a></div></div></div><div class="xgrid"><div class="xcard"><h3>Psichozinio spektro sutrikimai</h3><p>Turite gydytojo diagnozuotą psichozinio spektro sutrikimą (pvz., šizofreniją, šizoafektinį sutrikimą ar patiriate psichozės epizodus) – šiais atvejais schemų terapijos metodas netaikomas ir reikalinga specializuota gydytojo psichiatro priežiūra.</p></div><div class="xcard"><h3>Paūmėję psichikos sutrikimai</h3><p>Turite kitą paūmėjusį psichikos sutrikimą (pvz., sunkios formos depresiją, bipolinį sutrikimą), reikalaujantį aktyvaus medicininio gydymo.</p><p class="okay"><span>Pastaba</span>Kai būklė yra stabilizuota ir gydantis gydytojas psichiatras pritaria, emocinis palydėjimas sveikimo kelyje schemų terapijos metodu yra galimas.</p></div><div class="xcard"><h3>Ūmūs valgymo sutrikimai</h3><p>Susiduriate su ūmiu valgymo sutrikimu (pvz., anoreksija, bulimija), reikalaujančiu medicininio stebėjimo.</p><p class="okay"><span>Pastaba</span>Jei būklė stabilizuota ir gydantis gydytojas pritaria – galimas palydėjimas sveikimo kelyje.</p></div><div class="xcard"><h3>Demencija ir atminties sutrikimai</h3><p>Yra nustatyta demencija ar kiti ryškūs atminties bei dėmesio sutrikimai, dėl kurių sudėtinga susikaupti ir nuosekliai dirbti su savo patirtimi.</p></div><div class="xcard"><h3>Aktyvi priklausomybė</h3><p>Šiuo metu vartojate alkoholį, narkotines medžiagas ar raminamuosius vaistus be gydytojo priežiūros (aktyvios priklausomybės atveju) – darbui su schemomis būtinas blaivumas ir stabilumas.</p></div><div class="xcard"><h3>Poros, šeimos, vaikai</h3><p>Ieškote porų, šeimos ar vaikų ir paauglių konsultavimo – dirbu tik individualiai su suaugusiaisiais (nuo 18 metų).</p></div></div>`,
     navAbout:"Apie mane", navOffer:"Pasiūlymas", navNote:"Svarbu", navBook:"Registracija",
     eyAbout:"Apie mane", hAbout:"Apie mane", eyOffer:"Pasiūlymas", eyNote:"Svarbu", eyBook:"Kontaktai",
     heroCta:"Užsiregistruoti",
@@ -347,7 +343,7 @@ const I18N = {
     hinweiseH:"Praktinė informacija:",
     hinweis1:"Apmokėjimas bankiniu pavedimu prieš susitikimą.",
     hinweis2:"Nemokamas atšaukimas / perkėlimas iki 24 val. prieš susitikimą.",
-    wannH:`Kada mano konsultacijos netinka (reikalinga kitokia pagalba)`,
+    wannH:`Kada mano konsultacijos netinka<span class="h2sub">Reikalinga kitokia pagalba</span>`,
     terminH:"Registracija",
     radio1:`Pažintinis pokalbis (nemokamai nuotoliniu būdu)`,
     phVorname:"Vardas *",
@@ -355,7 +351,7 @@ const I18N = {
     phTelefon:"Telefonas (neprivaloma)",
     phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
     zeitLabel:"Pageidaujamas laikas (CET):",
-    vormittags:`Darbo dienomis ryte (iki 12:00)`, nachmittags:"Darbo dienomis dieną (12:00–17:00)", abends:"Darbo dienomis vakare (po 17:00)",
+    vormittags:`<span class="t1">Darbo dienomis ryte</span> <span class="t2">iki 12:00</span>`, nachmittags:`<span class="t1">Darbo dienomis dieną</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Darbo dienomis vakare</span> <span class="t2">po 17:00</span>`,
     consentTxt:`Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka“ nurodytų priežasčių.`,
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
