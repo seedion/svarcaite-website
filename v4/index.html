@@ -23,8 +23,8 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px}
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy)}
   .brand .logo-full{height:58px;width:auto;display:block}
-  nav{display:flex;align-items:center;gap:30px}
-  nav a{color:var(--navy);text-decoration:none;font-size:17px;font-weight:400}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--navy);text-decoration:none;font-size:17px;font-weight:400;white-space:nowrap}
   nav a:hover{color:var(--accent)}
   .langs{display:flex;gap:6px;margin-left:8px}
   .langs button{cursor:pointer;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff;
@@ -61,7 +61,8 @@
   .about{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
   .photo{width:220px;height:270px;border-radius:12px;background:linear-gradient(160deg,var(--mist2),#fff);
     display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:13px;border:1px dashed #b9c6d8}
-  .about .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .about .cta{display:inline-grid;grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .about .cta .btn{width:100%;text-align:center}
   .about .btn{padding:16px 28px;font-size:16px}
 
   ul.clean{list-style:none;margin:0 0 28px;padding:0}
@@ -87,7 +88,18 @@
   input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
   textarea{resize:vertical;min-height:70px}
-  .times{display:flex;gap:22px;font-size:16px;margin:12px 0 20px;flex-wrap:wrap}
+  .times{margin:20px 0 22px}
+  .times .tlabel{display:block;font-size:16px;margin-bottom:10px}
+  .topts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .topts label{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:13px 14px;font-size:15px;line-height:1.4;cursor:pointer}
+  .topts label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .topts input{margin:2px 0 0;flex-shrink:0}
+  @media(max-width:700px){.topts{grid-template-columns:1fr}}
+  /* Menü: Breite bleibt beim Sprachwechsel gleich */
+  .stack{display:inline-grid}
+  .stack>span{grid-area:1/1;text-align:center}
+  .stack>span.off{visibility:hidden}
   .consent{display:block;font-size:14.5px;color:var(--muted);line-height:1.65;margin:16px 0 26px}
   .consent input{margin-right:8px}
   .consent a{color:var(--accent)}
@@ -236,10 +248,12 @@
         </div>
         <textarea id="fThema" maxlength="150" data-i18n-ph="phThema" placeholder="Thema"></textarea>
         <div class="times">
-          <span data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
-          <label><input type="checkbox"> <span data-i18n="vormittags">Vormittags</span></label>
-          <label><input type="checkbox"> <span data-i18n="nachmittags">Nachmittags</span></label>
-          <label><input type="checkbox"> <span data-i18n="abends">Abends</span></label>
+          <span class="tlabel" data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
+          <div class="topts">
+            <label><input type="checkbox"> <span data-i18n="vormittags">Vormittags</span></label>
+            <label><input type="checkbox"> <span data-i18n="nachmittags">Nachmittags</span></label>
+            <label><input type="checkbox"> <span data-i18n="abends">Abends</span></label>
+          </div>
         </div>
         <label class="consent"><input type="checkbox" id="fConsent"> <span data-i18n="consentTxt"></span></label>
         <div class="err" id="formErr" data-i18n="formErr"></div>
@@ -262,16 +276,16 @@ const I18N = {
   de: {
     radio2:`Einzelberatung (80 €)`,
     li2:`Einzelsitzung (50 Min.) – 80 €`,
-    exclBlock:`<p>Meine Beratung mit der Methode der Schematherapie richtet sich an Erwachsene, die sich im Alltag derzeit stabil genug fühlen, um in Ruhe über ihre Gefühle und Verhaltensmuster nachzudenken und daran zu arbeiten. Ich berate derzeit nicht, wenn Sie:</p>
+    exclBlock:`<p>Meine Beratung mit der Methode der Schematherapie richtet sich an Erwachsene, die sich im Alltag derzeit stabil genug fühlen, um in Ruhe über ihre Gefühle und Verhaltensmuster nachzudenken und daran zu arbeiten. Ich berate derzeit nicht in folgenden Fällen:</p>
 <ul class="clean">
-<li>sich in einer akuten emotionalen Krise befinden oder Suizidgedanken haben – meine Beratung ist kein Notfallangebot. Wenn Sie sich gerade nicht sicher fühlen oder Suizidgedanken haben, wenden Sie sich bitte sofort an:
+<li>Sie befinden sich in einer akuten emotionalen Krise oder haben Suizidgedanken – meine Beratung ist kein Notfallangebot. Wenn Sie sich gerade nicht sicher fühlen oder Suizidgedanken haben, wenden Sie sich bitte sofort an:
 <ul class="help"><li>den Notruf <strong>112</strong></li><li>die TelefonSeelsorge (rund um die Uhr, kostenlos): <strong>0800 111 0 111</strong> oder <strong>0800 111 0 222</strong></li></ul></li>
-<li>eine ärztlich diagnostizierte Erkrankung aus dem psychotischen Spektrum haben (z. B. Schizophrenie, schizoaffektive Störung oder psychotische Episoden) – in diesen Fällen wird die Schematherapie nicht angewendet, und eine fachärztlich-psychiatrische Behandlung ist nötig.</li>
-<li>eine andere akute psychische Erkrankung haben (z. B. schwere Depression, bipolare Störung), die eine aktive medizinische Behandlung erfordert.<span class="pn">Hinweis: Ist der Zustand stabil und stimmt die behandelnde Psychiaterin bzw. der behandelnde Psychiater zu, ist eine begleitende Unterstützung auf dem Weg der Genesung mit Schematherapie möglich.</span></li>
-<li>eine akute Essstörung haben (z. B. Anorexie, Bulimie), die ärztlich überwacht werden muss.<span class="pn">Ist der Zustand stabil und stimmt die behandelnde Ärztin bzw. der behandelnde Arzt zu, ist eine Begleitung auf dem Weg der Genesung möglich.</span></li>
-<li>an Demenz oder anderen ausgeprägten Gedächtnis- oder Aufmerksamkeitsstörungen leiden, die es schwer machen, sich zu konzentrieren und kontinuierlich mit den eigenen Erfahrungen zu arbeiten.</li>
-<li>derzeit Alkohol, Drogen oder Beruhigungsmittel ohne ärztliche Begleitung konsumieren (bei aktiver Abhängigkeit) – für die Arbeit mit Schemata sind Nüchternheit und Stabilität nötig.</li>
-<li>eine Paar-, Familien- oder Kinder- und Jugendberatung suchen – ich arbeite ausschließlich einzeln mit Erwachsenen (ab 18 Jahren).</li>
+<li>Sie haben eine ärztlich diagnostizierte Erkrankung aus dem psychotischen Spektrum (z. B. Schizophrenie, schizoaffektive Störung oder psychotische Episoden) – in diesen Fällen wird die Schematherapie nicht angewendet, und eine fachärztlich-psychiatrische Behandlung ist nötig.</li>
+<li>Sie haben eine andere akute psychische Erkrankung (z. B. schwere Depression, bipolare Störung), die eine aktive medizinische Behandlung erfordert.<span class="pn">Hinweis: Ist der Zustand stabil und stimmt die behandelnde Psychiaterin bzw. der behandelnde Psychiater zu, ist eine begleitende Unterstützung auf dem Weg der Genesung mit Schematherapie möglich.</span></li>
+<li>Sie haben eine akute Essstörung (z. B. Anorexie, Bulimie), die ärztlich überwacht werden muss.<span class="pn">Ist der Zustand stabil und stimmt die behandelnde Ärztin bzw. der behandelnde Arzt zu, ist eine Begleitung auf dem Weg der Genesung möglich.</span></li>
+<li>Sie leiden an Demenz oder anderen ausgeprägten Gedächtnis- oder Aufmerksamkeitsstörungen, die es schwer machen, sich zu konzentrieren und kontinuierlich mit den eigenen Erfahrungen zu arbeiten.</li>
+<li>Sie konsumieren derzeit Alkohol, Drogen oder Beruhigungsmittel ohne ärztliche Begleitung (bei aktiver Abhängigkeit) – für die Arbeit mit Schemata sind Nüchternheit und Stabilität nötig.</li>
+<li>Sie suchen eine Paar-, Familien- oder Kinder- und Jugendberatung – ich arbeite ausschließlich einzeln mit Erwachsenen (ab 18 Jahren).</li>
 </ul>`,
     navAbout:"Über mich", navOffer:"Angebot", navNote:"Hinweise", navBook:"Termin",
     eyAbout:"Über mich", hAbout:"Über mich", eyOffer:"Angebot", eyNote:"Wichtig", eyBook:"Kontakt",
@@ -351,7 +365,14 @@ const I18N = {
   }
 };
 
+// Menüeinträge: alle Sprachfassungen übereinander, damit nichts springt
+document.querySelectorAll('nav a[data-i18n]').forEach(a=>{
+  const key=a.getAttribute('data-i18n');
+  a.removeAttribute('data-i18n');
+  a.innerHTML='<span class="stack">'+Object.keys(I18N).map(l=>`<span data-l="${l}">${I18N[l][key]}</span>`).join('')+'</span>';
+});
 function setLang(lang){
+  document.querySelectorAll('.stack>span').forEach(sp=>sp.classList.toggle('off', sp.dataset.l!==lang));
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
