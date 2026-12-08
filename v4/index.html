@@ -64,6 +64,16 @@
   .about .cta .btn{width:100%;text-align:center}
   .about .btn{padding:16px 28px;font-size:16px}
 
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+  .offer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 30px 30px;text-align:center;display:flex;flex-direction:column}
+  .o-name{font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  .o-price{font-size:46px;font-weight:300;color:var(--navy);line-height:1.1;margin:0 0 10px}
+  .o-meta{font-size:15.5px;color:var(--muted);margin:0 0 26px;flex:1}
+  .offer .btn{padding:15px 22px;font-size:15.5px;width:100%}
+  .facts{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .facts li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;color:var(--ink)}
+  .facts svg{width:22px;height:22px;flex-shrink:0;margin-top:1px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:760px){.offers,.facts{grid-template-columns:1fr}.facts{gap:14px}}
   ul.clean{list-style:none;margin:0 0 28px;padding:0}
   ul.clean li{font-size:18px;line-height:1.6;padding:16px 0;border-bottom:1px solid var(--line)}
   ul.clean li:first-child{border-top:1px solid var(--line)}
@@ -228,14 +238,25 @@
     <div class="wrap"><div class="inner">
       <p class="eyebrow" data-i18n="eyOffer">Angebot</p>
       <h2 data-i18n="formateH">Formate und Honorar</h2>
-      <ul class="clean">
-        <li data-i18n="li1">Kennenlerngespräch (15–20 Min.) – kostenlos</li>
-        <li data-i18n="li2">Einzelsitzung (50 Min.) – 80 €</li>
-        <li data-i18n="li3">Nur Einzelberatung für Erwachsene (ab 18 Jahren)</li>
+      <div class="offers">
+        <div class="offer">
+          <p class="o-name" data-i18n="o1t">Kennenlerngespräch</p>
+          <p class="o-price" data-i18n="o1p">kostenlos</p>
+          <p class="o-meta" data-i18n="o1d">15–20 Minuten</p>
+          <button type="button" class="btn primary" data-art="intro" data-i18n="btnCard">Termin anfragen</button>
+        </div>
+        <div class="offer">
+          <p class="o-name" data-i18n="o2t">Einzelsitzung</p>
+          <p class="o-price">80 €</p>
+          <p class="o-meta" data-i18n="o2d">50 Minuten · auch online</p>
+          <button type="button" class="btn secondary" data-art="session" data-i18n="btnCard">Termin anfragen</button>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span data-i18n="li3">Nur Einzelberatung für Erwachsene (ab 18 Jahren)</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span data-i18n="hinweis1">Zahlung per Überweisung vor dem Termin.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span data-i18n="hinweis2">Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.</span></li>
       </ul>
-      <p class="note"><strong data-i18n="hinweiseH">Praktische Hinweise:</strong><br>
-        <span data-i18n="hinweis1">Zahlung per Überweisung vor dem Termin.</span><br>
-        <span data-i18n="hinweis2">Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.</span></p>
     </div></div>
   </section>
 
@@ -289,6 +310,7 @@
 <script>
 const I18N = {
   de: {
+    btnCard:"Termin anfragen", o1t:"Kennenlerngespräch", o1p:"kostenlos", o1d:"15–20 Minuten", o2t:"Einzelsitzung", o2d:"50 Minuten · auch online",
     radio2:`Einzelberatung (80 €)`,
     li2:`Einzelsitzung (50 Min.) – 80 €`,
     exclBlock:`<p class="xintro">Meine Beratung mit der Methode der Schematherapie richtet sich an Erwachsene, die sich im Alltag derzeit stabil genug fühlen, um in Ruhe über ihre Gefühle und Verhaltensmuster nachzudenken und daran zu arbeiten. In folgenden Fällen berate ich derzeit nicht:</p><div class="crisis"><h3>Akute Krise oder Suizidgedanken?</h3><p>Meine Beratung ist kein Notfallangebot. Wenn Sie sich gerade nicht sicher fühlen oder Suizidgedanken haben, wenden Sie sich bitte sofort an:</p><div class="tels"><div class="telrow"><span>Notruf</span><a class="tel" href="tel:112">112</a></div><div class="telrow"><span>TelefonSeelsorge – rund um die Uhr, kostenlos</span><a class="tel" href="tel:+498001110111">0800 111 0 111</a><a class="tel" href="tel:+498001110222">0800 111 0 222</a></div></div></div><div class="xgrid"><div class="xcard"><h3>Psychotische Erkrankungen</h3><p>Eine ärztlich diagnostizierte Erkrankung aus dem psychotischen Spektrum (z. B. Schizophrenie, schizoaffektive Störung oder psychotische Episoden). Hier wird die Schematherapie nicht angewendet – eine fachärztlich-psychiatrische Behandlung ist nötig.</p></div><div class="xcard"><h3>Akute psychische Erkrankungen</h3><p>Eine andere akute psychische Erkrankung (z. B. schwere Depression, bipolare Störung), die eine aktive medizinische Behandlung erfordert.</p><p class="okay"><span>Begleitend möglich</span>Ist der Zustand stabil und stimmt die behandelnde Psychiaterin bzw. der behandelnde Psychiater zu, ist eine begleitende Unterstützung auf dem Weg der Genesung möglich.</p></div><div class="xcard"><h3>Akute Essstörungen</h3><p>Eine akute Essstörung (z. B. Anorexie, Bulimie), die ärztlich überwacht werden muss.</p><p class="okay"><span>Begleitend möglich</span>Ist der Zustand stabil und stimmt die behandelnde Ärztin bzw. der behandelnde Arzt zu, ist eine Begleitung auf dem Weg der Genesung möglich.</p></div><div class="xcard"><h3>Demenz und Gedächtnisstörungen</h3><p>Demenz oder andere ausgeprägte Gedächtnis- oder Aufmerksamkeitsstörungen, die es schwer machen, sich zu konzentrieren und kontinuierlich mit den eigenen Erfahrungen zu arbeiten.</p></div><div class="xcard"><h3>Aktive Abhängigkeit</h3><p>Aktueller Konsum von Alkohol, Drogen oder Beruhigungsmitteln ohne ärztliche Begleitung. Für die Arbeit mit Schemata sind Nüchternheit und Stabilität nötig.</p></div><div class="xcard"><h3>Paare, Familien, Kinder</h3><p>Ich arbeite ausschließlich einzeln mit Erwachsenen (ab 18 Jahren) – keine Paar-, Familien- oder Kinder- und Jugendberatung.</p></div></div>`,
@@ -324,6 +346,7 @@ const I18N = {
     impressum:"Impressum", datenschutz:"Datenschutz"
   },
   lt: {
+    btnCard:"Užsiregistruoti", o1t:"Pažintinis pokalbis", o1p:"nemokamai", o1d:"15–20 min. · nuotoliniu būdu", o2t:"Individuali sesija", o2d:"50 min. · nuotoliniu būdu",
     radio2:`Individuali konsultacija (80 €)`,
     li2:`Individuali sesija (50 min.) – 80 €`,
     exclBlock:`<p class="xintro">Nuotolinis konsultavimas schemų terapijos metodu yra skirtas suaugusiesiems, kurie šiuo metu jaučiasi pakankamai stabilūs kasdienybėje, kad galėtų ramiai reflektuoti ir dirbti su savo emocijomis bei elgesio modeliais. Šiuo metu nekonsultuoju, jei:</p><div class="crisis"><h3>Ūmi krizė ar savižudybės ketinimai?</h3><p>Nuotolinės konsultacijos nėra skubios pagalbos priemonė. Jei šiuo metu jaučiatės nesaugiai ar kyla savižudybės ketinimų, nedelsdami kreipkitės skubios pagalbos:</p><div class="tels"><div class="telrow"><span>Skubios pagalbos tarnybos</span><a class="tel" href="tel:112">112</a></div><div class="telrow"><span>„Vilties linija“ – visą parą (daugiau kontaktų: <a href="https://pagalbasau.lt" target="_blank" rel="noopener">pagalbasau.lt</a>)</span><a class="tel" href="tel:116123">116 123</a></div><div class="telrow"><span>Vokietijoje: „TelefonSeelsorge“ – visą parą, nemokamai</span><a class="tel" href="tel:+498001110111">0800 111 0 111</a><a class="tel" href="tel:+498001110222">0800 111 0 222</a></div></div></div><div class="xgrid"><div class="xcard"><h3>Psichozinio spektro sutrikimai</h3><p>Turite gydytojo diagnozuotą psichozinio spektro sutrikimą (pvz., šizofreniją, šizoafektinį sutrikimą ar patiriate psichozės epizodus) – šiais atvejais schemų terapijos metodas netaikomas ir reikalinga specializuota gydytojo psichiatro priežiūra.</p></div><div class="xcard"><h3>Paūmėję psichikos sutrikimai</h3><p>Turite kitą paūmėjusį psichikos sutrikimą (pvz., sunkios formos depresiją, bipolinį sutrikimą), reikalaujantį aktyvaus medicininio gydymo.</p><p class="okay"><span>Pastaba</span>Kai būklė yra stabilizuota ir gydantis gydytojas psichiatras pritaria, emocinis palydėjimas sveikimo kelyje schemų terapijos metodu yra galimas.</p></div><div class="xcard"><h3>Ūmūs valgymo sutrikimai</h3><p>Susiduriate su ūmiu valgymo sutrikimu (pvz., anoreksija, bulimija), reikalaujančiu medicininio stebėjimo.</p><p class="okay"><span>Pastaba</span>Jei būklė stabilizuota ir gydantis gydytojas pritaria – galimas palydėjimas sveikimo kelyje.</p></div><div class="xcard"><h3>Demencija ir atminties sutrikimai</h3><p>Yra nustatyta demencija ar kiti ryškūs atminties bei dėmesio sutrikimai, dėl kurių sudėtinga susikaupti ir nuosekliai dirbti su savo patirtimi.</p></div><div class="xcard"><h3>Aktyvi priklausomybė</h3><p>Šiuo metu vartojate alkoholį, narkotines medžiagas ar raminamuosius vaistus be gydytojo priežiūros (aktyvios priklausomybės atveju) – darbui su schemomis būtinas blaivumas ir stabilumas.</p></div><div class="xcard"><h3>Poros, šeimos, vaikai</h3><p>Ieškote porų, šeimos ar vaikų ir paauglių konsultavimo – dirbu tik individualiai su suaugusiaisiais (nuo 18 metų).</p></div></div>`,
@@ -389,6 +412,7 @@ function selectArtAndScroll(value){
   document.querySelector(`input[name="art"][value="${value}"]`).checked = true;
   document.getElementById('terminanfrage').scrollIntoView({behavior:'smooth', block:'start'});
 }
+document.querySelectorAll('[data-art]').forEach(b=>b.addEventListener('click',()=>selectArtAndScroll(b.dataset.art)));
 document.getElementById('btnHero').addEventListener('click', ()=> selectArtAndScroll('intro'));
 document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
 document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
