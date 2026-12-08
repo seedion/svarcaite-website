@@ -64,10 +64,11 @@
   .about .cta .btn{width:100%;text-align:center}
   .about .btn{padding:16px 28px;font-size:16px}
 
-  .offers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+  .offers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:6px}
   .offer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 30px 30px;text-align:center;display:flex;flex-direction:column}
-  .o-name{font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-  .o-price{font-size:46px;font-weight:300;color:var(--navy);line-height:1.1;margin:0 0 10px}
+  .o-name{font-size:29px;hyphens:auto;font-weight:300;color:var(--navy);line-height:1.2;margin:0 0 14px}
+  .o-price{display:inline-block;align-self:center;font-size:17px;font-weight:500;color:var(--accent);background:var(--mist);
+    border-radius:999px;padding:6px 18px;margin:0 0 12px}
   .o-meta{font-size:15.5px;color:var(--muted);margin:0 0 26px;flex:1}
   .offer .btn{padding:15px 22px;font-size:15.5px;width:100%}
   .facts{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
