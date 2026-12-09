@@ -46,6 +46,18 @@
   .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
   .split .excl{color:#6b7a91}
   .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
+  .split .excl p{font-size:14px;line-height:1.7;margin:0 0 10px}
+  .split .excl li{margin-bottom:8px}
+  .split .excl ul.help{margin:6px 0 4px;padding-left:16px}
+  .split .excl ul.help li{margin-bottom:3px}
+  .split .excl a{color:var(--accent)}
+  .split .excl strong{white-space:nowrap}
+  .exwrap{position:relative;overflow:hidden;transition:max-height .35s ease}
+  .exwrap.collapsed{max-height:250px}
+  .exwrap.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),var(--paper))}
+  .more{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-top:8px;
+    font:600 12.5px 'Montserrat',sans-serif;color:var(--accent)}
+  .more:hover{border-color:var(--accent)}
   .consent a{color:var(--accent);text-decoration:underline}
 
   .formwrap{padding:36px 40px 44px}
@@ -125,14 +137,8 @@
     </div>
     <div>
       <h3 data-i18n="wannH">Wann eine Beratung nicht passt</h3>
-      <ul class="excl">
-        <li data-i18n="excl1">Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span></li>
-        <li data-i18n="excl2">Psychotische Erkrankungen (z. B. Schizophrenie)</li>
-        <li data-i18n="excl3">Akute psychische Erkrankungen ohne ärztliche Freigabe</li>
-        <li data-i18n="excl4">Akute Essstörungen</li>
-        <li data-i18n="excl5">Demenz / kognitive Störungen</li>
-        <li data-i18n="excl6">Aktive Suchterkrankungen</li>
-      </ul>
+      <div class="exwrap" id="exwrap"><div class="excl" data-i18n="exclBlock"></div></div>
+      <button type="button" class="more" id="moreBtn" aria-expanded="false" data-i18n="more">Mehr anzeigen</button>
     </div>
   </section>
 
@@ -183,6 +189,7 @@
 <script>
 const I18N = {
   de: {
+    exclBlock:`<ul><li>Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span></li><li>Psychotische Erkrankungen (z. B. Schizophrenie)</li><li>Akute psychische Erkrankungen ohne ärztliche Freigabe</li><li>Akute Essstörungen</li><li>Demenz / kognitive Störungen</li><li>Aktive Suchterkrankungen</li></ul>`, more:"Mehr anzeigen", less:"Weniger anzeigen",
     photo:"Porträtfoto",
     heroTitle:"Beraterin für emotionale Gesundheit",
     heroLead:"mit Schwerpunkt Schematherapie",
@@ -220,6 +227,7 @@ const I18N = {
     impressum:"Impressum", datenschutz:"Datenschutz"
   },
   lt: {
+    exclBlock:`<p>Nuotolinis konsultavimas schemų terapijos metodu yra skirtas suaugusiesiems, kurie šiuo metu jaučiasi pakankamai stabilūs kasdienybėje, kad galėtų ramiai reflektuoti ir dirbti su savo emocijomis bei elgesio modeliais. Šiuo metu nekonsultuoju, jei:</p><ul><li>Išgyvenate ūmią emocinę krizę arba turite ketinimų nusižudyti – nuotolinės konsultacijos nėra skubios pagalbos priemonė. Jei šiuo metu jaučiatės nesaugiai ar kyla savižudybės ketinimų, nedelsdami kreipkitės skubios pagalbos:<ul class="help"><li>Skubios pagalbos tarnybų numeriu <a href="tel:112"><strong>112</strong></a></li><li>Į visą parą veikiančią emocinės paramos liniją „Vilties linija“ – tel. <a href="tel:116123"><strong>116 123</strong></a> (daugiau pagalbos kontaktų Lietuvoje rasite svetainėje <a href="https://pagalbasau.lt" target="_blank" rel="noopener">pagalbasau.lt</a>)</li><li>Jei gyvenate Vokietijoje – „TelefonSeelsorge“ (visą parą, nemokamai): tel. <a href="tel:+498001110111"><strong>0800 111 0 111</strong></a> arba <a href="tel:+498001110222"><strong>0800 111 0 222</strong></a></li></ul></li><li>Turite gydytojo diagnozuotą psichozinio spektro sutrikimą (pvz., šizofreniją, šizoafektinį sutrikimą ar patiriate psichozės epizodus) – šiais atvejais schemų terapijos metodas netaikomas ir reikalinga specializuota gydytojo psichiatro priežiūra.</li><li>Turite kitą paūmėjusį psichikos sutrikimą (pvz., sunkios formos depresiją, bipolinį sutrikimą), reikalaujantį aktyvaus medicininio gydymo. <span class="sub">Pastaba: kai būklė yra stabilizuota ir gydantis gydytojas psichiatras pritaria, emocinis palydėjimas sveikimo kelyje schemų terapijos metodu yra galimas.</span></li><li>Susiduriate su ūmiu valgymo sutrikimu (pvz., anoreksija, bulimija), reikalaujančiu medicininio stebėjimo. <span class="sub">Jei būklė stabilizuota ir gydantis gydytojas pritaria – galimas palydėjimas sveikimo kelyje.</span></li><li>Yra nustatyta demencija ar kiti ryškūs atminties bei dėmesio sutrikimai, dėl kurių sudėtinga susikaupti ir nuosekliai dirbti su savo patirtimi.</li><li>Šiuo metu vartojate alkoholį, narkotines medžiagas ar raminamuosius vaistus be gydytojo priežiūros (aktyvios priklausomybės atveju) – darbui su schemomis būtinas blaivumas ir stabilumas.</li><li>Ieškote porų, šeimos ar vaikų ir paauglių konsultavimo – dirbu tik individualiai su suaugusiaisiais (nuo 18 metų).</li></ul>`, more:"Rodyti daugiau", less:"Rodyti mažiau",
     photo:"Portretinė nuotrauka",
     heroTitle:"Emocinės sveikatos konsultantė",
     heroLead:"Specializacija – schemų terapija",
@@ -234,7 +242,7 @@ const I18N = {
     hinweiseH:"Praktinė informacija:",
     hinweis1:"Apmokėjimas bankiniu pavedimu prieš susitikimą.",
     hinweis2:"Nemokamas atšaukimas / perkėlimas iki 24 val. prieš susitikimą.",
-    wannH:"Kada konsultacija netinka",
+    wannH:"Kada mano konsultacijos netinka (reikalinga kitokia pagalba)",
     excl1:'Ūminė krizė / savižudybės mintys<span class="sub">(skubios pagalbos tel. 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
     excl2:"Psichoziniai sutrikimai (pvz., šizofrenija)",
     excl3:"Ūminiai psichikos sutrikimai be gydytojo leidimo",
@@ -250,7 +258,7 @@ const I18N = {
     phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
     zeitLabel:"Pageidaujamas laikas (CET):",
     vormittags:"Ryte", nachmittags:"Popiet", abends:"Vakare",
-    consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada konsultacija netinka" nurodytų priežasčių.',
+    consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
     formOk:'Ačiū! Jūsų el. pašto programa turėjo atsidaryti su iš anksto užpildyta užklausa – prašome ten paspausti „Siųsti".',
@@ -258,6 +266,15 @@ const I18N = {
   }
 };
 
+function setupMore(lang){
+  const w=document.getElementById('exwrap'), b=document.getElementById('moreBtn');
+  w.classList.remove('collapsed'); w.style.maxHeight='';
+  const tall=w.scrollHeight>300;
+  b.style.display=tall?'':'none';
+  if(tall){ w.classList.add('collapsed'); b.setAttribute('aria-expanded','false'); b.textContent=I18N[lang].more; }
+  b.onclick=()=>{ const open=w.classList.toggle('collapsed')===false;
+    w.style.maxHeight=open?w.scrollHeight+'px':''; b.setAttribute('aria-expanded',open); b.textContent=open?I18N[lang].less:I18N[lang].more; };
+}
 function setLang(lang){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -271,6 +288,7 @@ function setLang(lang){
   document.querySelectorAll('.langsw button').forEach(b=>{
     b.classList.toggle('on', b.dataset.lang === lang);
   });
+  setupMore(lang);
 }
 document.querySelectorAll('.langsw button').forEach(b=>{
   b.addEventListener('click', ()=> setLang(b.dataset.lang));
