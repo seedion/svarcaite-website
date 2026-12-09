@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Edita Švarcaitė – Website Entwurf V5 (Einzelseite)</title>
+<title>Edita Švarcaitė – Website Entwurf V5 (Einzelseite, Design wie V1)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
@@ -11,40 +11,41 @@
     --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--mist);}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--paper);}
   .banner{background:#fff7e0;color:#6b5000;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid #f0dca0}
-  .page{max-width:900px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 40px rgba(30,53,84,.06)}
+  .page{max-width:960px;margin:0 auto;background:var(--paper);min-height:100vh}
 
-  header{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:12px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .logo-badge{width:46px;height:46px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .brand .logo-full{height:50px;width:auto;display:block}
-  .brand .name{font-weight:300;font-size:19px;color:var(--navy);letter-spacing:.2px;line-height:1.2}
-  .brand .subtitle{font-size:11.5px;font-weight:500;color:var(--accent);letter-spacing:.2px}
-  .langsw{display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
-  .langsw button{cursor:pointer;opacity:.45;background:none;border:none;font:inherit;color:inherit;padding:4px 2px}
-  .langsw button.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
+  .brand .name{font-weight:600;font-size:18px;color:var(--navy);letter-spacing:.1px;line-height:1.3}
+  .brand .subtitle{font-size:11.5px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+  .langsw{display:flex;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--mist2);padding:4px;border-radius:999px}
+  .langsw button{cursor:pointer;background:none;border:none;font:inherit;color:var(--accent);padding:6px 14px;border-radius:999px}
+  .langsw button.on{background:var(--navy);color:#fff}
 
-  .hero{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:44px 40px 36px;align-items:start}
-  .photo{width:220px;height:260px;border-radius:10px;background:linear-gradient(160deg,var(--mist2),var(--mist));
-         display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:12px;text-align:center;
-         border:1px dashed var(--line)}
-  .hero h2{margin:0 0 6px;font-weight:700;font-size:21px;color:var(--navy);text-transform:none;font-family:'Montserrat',sans-serif}
-  .hero .lead{font-weight:300;font-size:15px;color:#6b7a91;margin:0 0 14px}
+  .hero{background:var(--mist);padding:48px 40px 52px}
+  .hero-inner{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center;max-width:900px;margin:0 auto}
+  .photo{width:200px;height:246px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 8px 24px rgba(30,53,84,.12)}
+  .hero h2{margin:0 0 10px;font-weight:600;font-size:21px;color:var(--navy);text-transform:none;font-family:'Montserrat',sans-serif}
+  .hero .lead{font-weight:400;font-size:14.5px;color:#6b7a91;margin:0 0 16px}
   .hero p{font-size:15px;line-height:1.65;margin:0 0 12px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-  .cta .btn{flex:1 1 310px;text-align:center;white-space:nowrap}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .cta .btn{flex:1 1 300px;text-align:center;white-space:nowrap}
   @media(max-width:420px){.cta .btn{white-space:normal;flex-basis:100%}}
-  .btn{display:inline-block;padding:12px 20px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;
-       cursor:pointer;border:none;font-family:inherit}
-  .btn.primary{background:var(--navy);color:#fff}
-  .btn.secondary{background:var(--mist2);color:var(--navy)}
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;
+       cursor:pointer;font-family:inherit;transition:transform .1s}
+  .btn.primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+  .btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
   .btn:active{transform:translateY(1px)}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .split > div{padding:30px 40px}
-  .split > div:first-child{border-right:1px solid var(--line)}
-  .split h3{margin:0 0 14px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
-  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 8px}
+
+  .split{background:#fff;padding:46px 40px}
+  .split-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .split h3{margin:0 0 16px;font-size:22px;color:var(--navy);font-weight:600}
+  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.8}
   .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
   .split .excl{color:#6b7a91}
   .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
@@ -62,14 +63,17 @@
   .more:hover{border-color:var(--accent)}
   .consent a{color:var(--accent);text-decoration:underline}
 
-  .formwrap{padding:36px 40px 44px}
-  .formwrap h3{margin:0 0 18px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
+  .formwrap{background:var(--mist);padding:46px 40px 50px}
+  .formwrap-inner{max-width:620px;margin:0 auto}
+  .formwrap h3{margin:0 0 20px;font-size:22px;color:var(--navy);font-weight:600}
   .radios{display:flex;gap:24px;margin-bottom:16px;font-size:14px}
+  .radios label{white-space:nowrap}
+  @media(max-width:620px){.radios{flex-direction:column}.radios label{white-space:normal}}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
   @media(max-width:620px){.row3{grid-template-columns:1fr}}
   input[type=text],input[type=email],input[type=tel],textarea{
-    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:#fbfdff}
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
   input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
   textarea{resize:vertical;min-height:54px}
   .times{display:flex;gap:8px 22px;font-size:14px;margin:4px 0 16px;flex-wrap:wrap}
@@ -83,14 +87,14 @@
   .ok{display:none;background:var(--mist2);border-radius:8px;padding:18px 20px;font-size:14px;color:var(--navy);margin-top:6px}
   .ok.show{display:block}
 
-  footer{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-top:1px solid var(--line);font-size:12.5px;color:#8291a6}
+  footer{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;border-top:1px solid var(--line);font-size:12.5px;color:#8291a6;background:#fff}
   footer a{color:#8291a6;text-decoration:none;margin-left:14px;cursor:pointer}
   .ph{color:#b7c3d4;font-style:italic}
 </style>
 </head>
 <body>
 
-<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
+<div class="banner">Entwurf V5 – Gestaltung wie V3, Texte nach Ediths Korrekturen. Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
 
 <div class="page">
   <header>
@@ -118,20 +122,23 @@
   </header>
 
   <section class="hero">
-    <div class="photo" data-i18n="photo">Porträtfoto</div>
-    <div>
-      <h2 data-i18n="heroTitle">Beraterin für emotionale Gesundheit</h2>
-      <p class="lead" data-i18n="heroLead">mit Schwerpunkt Schematherapie</p>
-      <p data-i18n="heroP1">Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
-      <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.</p>
-      <div class="cta">
-        <button type="button" class="btn primary" id="btnKennenlern" data-i18n="btnIntro">Kennenlerngespräch buchen</button>
-        <button type="button" class="btn secondary" id="btnBeratung" data-i18n="btnSession">Beratungstermin buchen</button>
+    <div class="hero-inner">
+      <img class="photo" src="img/edita-svarcaite.jpg" srcset="img/edita-svarcaite.jpg 520w, img/edita-svarcaite@2x.jpg 1040w" sizes="200px" width="200" height="246" alt="Edita Švarcaitė">
+      <div>
+        <h2 data-i18n="heroTitle">Beraterin für emotionale Gesundheit</h2>
+        <p class="lead" data-i18n="heroLead">mit Schwerpunkt Schematherapie</p>
+        <p data-i18n="heroP1">Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
+        <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.</p>
+        <div class="cta">
+          <button type="button" class="btn primary" id="btnKennenlern" data-i18n="btnIntro">Kennenlerngespräch buchen</button>
+          <button type="button" class="btn secondary" id="btnBeratung" data-i18n="btnSession">Beratungstermin buchen</button>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="split">
+    <div class="split-inner">
     <div>
       <h3 data-i18n="formateH">Formate und Honorar</h3>
       <ul>
@@ -150,9 +157,11 @@
       <div class="exwrap" id="exwrap"><div class="excl" data-i18n="exclBlock"></div></div>
       <button type="button" class="more" id="moreBtn" aria-expanded="false" data-i18n="more">Mehr anzeigen</button>
     </div>
+    </div>
   </section>
 
   <section class="formwrap" id="terminanfrage">
+    <div class="formwrap-inner">
     <h3 data-i18n="terminH">Terminanfrage</h3>
     <form id="anfrageForm">
       <div class="radios">
@@ -181,6 +190,7 @@
       </div>
       <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.</div>
     </form>
+    </div>
   </section>
 
   <footer>
