@@ -31,7 +31,8 @@
   .hero h2{margin:0 0 10px;font-weight:600;font-size:21px;color:var(--navy);text-transform:none;font-family:'Montserrat',sans-serif}
   .hero .lead{font-weight:400;font-size:14.5px;color:#6b7a91;margin:0 0 16px}
   .hero p{font-size:15px;line-height:1.65;margin:0 0 12px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .hero-inner > div:last-child{display:flex;flex-direction:column}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:20px}
   .cta .btn{flex:1 1 300px;text-align:center;white-space:nowrap}
   @media(max-width:420px){.cta .btn{white-space:normal;flex-basis:100%}}
   .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;
@@ -64,11 +65,12 @@
   .consent a{color:var(--accent);text-decoration:underline}
 
   .formwrap{background:var(--mist);padding:46px 40px 50px}
-  .formwrap-inner{max-width:620px;margin:0 auto}
+  .formwrap-inner{max-width:760px;margin:0 auto}
   .formwrap h3{margin:0 0 20px;font-size:22px;color:var(--navy);font-weight:600}
-  .radios{display:flex;gap:24px;margin-bottom:16px;font-size:14px}
-  .radios label{white-space:nowrap}
-  @media(max-width:620px){.radios{flex-direction:column}.radios label{white-space:normal}}
+  .radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-bottom:16px;font-size:14px}
+  .radios label{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+  .radios input{margin:2px 0 0;flex-shrink:0}
+  @media(max-width:620px){.radios{grid-template-columns:1fr}}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
   @media(max-width:620px){.row3{grid-template-columns:1fr}}
@@ -76,11 +78,17 @@
     width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
   input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
   textarea{resize:vertical;min-height:54px}
-  .times{display:flex;gap:8px 22px;font-size:14px;margin:4px 0 16px;flex-wrap:wrap}
-  .times > span:first-child{flex-basis:100%}
-  .times label{white-space:nowrap}
-  .consent{display:block;font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 22px}
-  .consent input{margin-right:8px}
+  .times{margin:6px 0 16px;font-size:14px}
+  .times .tlabel{display:block;margin-bottom:8px}
+  .topts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .topts label{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;cursor:pointer;line-height:1.4}
+  .topts label:has(input:checked){border-color:var(--navy)}
+  .topts input{margin:2px 0 0;flex-shrink:0}
+  .topts .t1{display:block}
+  .topts .t2{display:block;color:#6b7a91;font-size:13px}
+  @media(max-width:620px){.topts{grid-template-columns:1fr}}
+  .consent{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 22px}
+  .consent input{margin:2px 0 0;flex-shrink:0}
   .formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .err{color:#c0504d;font-size:12.5px;margin:-6px 0 14px;display:none}
   .err.show{display:block}
@@ -175,10 +183,12 @@
       </div>
       <textarea id="fThema" maxlength="150" data-i18n-ph="phThema" placeholder="Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)"></textarea>
       <div class="times">
-        <span data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
-        <label><input type="checkbox"> <span data-i18n="vormittags">Vormittags</span></label>
-        <label><input type="checkbox"> <span data-i18n="nachmittags">Nachmittags</span></label>
-        <label><input type="checkbox"> <span data-i18n="abends">Abends</span></label>
+        <span class="tlabel" data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
+        <div class="topts">
+          <label><input type="checkbox"> <span data-i18n="vormittags"></span></label>
+          <label><input type="checkbox"> <span data-i18n="nachmittags"></span></label>
+          <label><input type="checkbox"> <span data-i18n="abends"></span></label>
+        </div>
       </div>
       <label class="consent">
         <input type="checkbox" id="fConsent">
@@ -239,7 +249,7 @@ const I18N = {
     phTelefon:"Telefon (optional)",
     phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
     zeitLabel:"Bevorzugte Zeit (MEZ):",
-    vormittags:"Werktags vormittags (bis 12:00)", nachmittags:"Werktags tagsüber (12:00–17:00)", abends:"Werktags abends (ab 17:00)",
+    vormittags:`<span class="t1">Werktags vormittags</span> <span class="t2">bis 12:00</span>`, nachmittags:`<span class="t1">Werktags tagsüber</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Werktags abends</span> <span class="t2">ab 17:00</span>`,
     consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
@@ -277,7 +287,7 @@ const I18N = {
     phTelefon:"Telefonas (neprivaloma)",
     phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
     zeitLabel:"Pageidaujamas laikas (CET):",
-    vormittags:"Darbo dienomis ryte (iki 12:00)", nachmittags:"Darbo dienomis dieną (12:00–17:00)", abends:"Darbo dienomis vakare (po 17:00)",
+    vormittags:`<span class="t1">Darbo dienomis ryte</span> <span class="t2">iki 12:00</span>`, nachmittags:`<span class="t1">Darbo dienomis dieną</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Darbo dienomis vakare</span> <span class="t2">po 17:00</span>`,
     consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
@@ -372,7 +382,17 @@ ${thema.value.trim() || '–'}`;
   ok.classList.add('show');
 });
 
+// Hoehen beider Sprachen angleichen, damit beim Umschalten nichts springt
+function lockHeights(){
+  const els=[...document.querySelectorAll('.hero-inner > div:last-child, .split-inner > div, .radios, .topts, .consent')];
+  els.forEach(e=>e.style.minHeight='');
+  const cur=document.documentElement.lang||'de', max=new Map();
+  for(const l of Object.keys(I18N)){ setLang(l); els.forEach(e=>max.set(e,Math.max(max.get(e)||0,e.offsetHeight))); }
+  setLang(cur); els.forEach(e=>e.style.minHeight=max.get(e)+'px');
+}
 setLang('de');
+window.addEventListener('load',lockHeights);
+let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
 </script>
 
 </body>
