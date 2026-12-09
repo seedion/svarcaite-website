@@ -70,7 +70,9 @@
     width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:#fbfdff}
   input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
   textarea{resize:vertical;min-height:54px}
-  .times{display:flex;gap:18px;font-size:14px;margin:4px 0 16px;flex-wrap:wrap}
+  .times{display:flex;gap:8px 22px;font-size:14px;margin:4px 0 16px;flex-wrap:wrap}
+  .times > span:first-child{flex-basis:100%}
+  .times label{white-space:nowrap}
   .consent{display:block;font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 22px}
   .consent input{margin-right:8px}
   .formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -225,7 +227,7 @@ const I18N = {
     phTelefon:"Telefon (optional)",
     phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
     zeitLabel:"Bevorzugte Zeit (MEZ):",
-    vormittags:"Vormittags", nachmittags:"Nachmittags", abends:"Abends",
+    vormittags:"Werktags vormittags (bis 12:00)", nachmittags:"Werktags tagsüber (12:00–17:00)", abends:"Werktags abends (ab 17:00)",
     consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
@@ -263,7 +265,7 @@ const I18N = {
     phTelefon:"Telefonas (neprivaloma)",
     phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
     zeitLabel:"Pageidaujamas laikas (CET):",
-    vormittags:"Ryte", nachmittags:"Popiet", abends:"Vakare",
+    vormittags:"Darbo dienomis ryte (iki 12:00)", nachmittags:"Darbo dienomis dieną (12:00–17:00)", abends:"Darbo dienomis vakare (po 17:00)",
     consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
