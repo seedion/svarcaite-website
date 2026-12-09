@@ -44,11 +44,15 @@
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 8px}
 
   .split{background:#fff;padding:46px 40px}
-  .split-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .split h3{margin:0 0 16px;font-size:22px;color:var(--navy);font-weight:600}
-  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.8}
-  .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
-  .split .excl{color:#6b7a91}
+  .split-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .split-inner > div{background:#f5f8fc;border-radius:16px;padding:30px 32px;display:flex;flex-direction:column}
+  .split h3{margin:0 0 18px;font-size:21px;color:var(--navy);font-weight:600;line-height:1.25}
+  .split .h3sub{display:block;font-size:14px;font-weight:500;color:#6b7a91;margin-top:6px}
+  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7;color:var(--ink)}
+  .split ul li{margin-bottom:8px}
+  .split .note{font-size:14px;color:var(--ink);line-height:1.7;margin-top:auto;padding-top:14px;border-top:1px solid #e1e8f1}
+  .split .note strong{color:var(--navy)}
+  .split .excl{color:var(--ink)}
   .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
   .split .excl p{font-size:14px;line-height:1.7;margin:0 0 10px}
   .split .excl li{margin-bottom:8px}
@@ -58,8 +62,8 @@
   .split .excl strong{white-space:nowrap}
   .exwrap{position:relative;overflow:hidden;transition:max-height .35s ease}
   .exwrap.collapsed{max-height:250px}
-  .exwrap.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),var(--paper))}
-  .more{cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-top:8px;
+  .exwrap.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(245,248,252,0),#f5f8fc)}
+  .more{align-self:flex-start;cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-top:8px;
     font:600 12.5px 'Montserrat',sans-serif;color:var(--accent)}
   .more:hover{border-color:var(--accent)}
   .consent a{color:var(--accent);text-decoration:underline}
@@ -71,6 +75,7 @@
   .radios label{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
   .radios input{margin:2px 0 0;flex-shrink:0}
   @media(max-width:620px){.radios{grid-template-columns:1fr}}
+  @media(max-width:760px){.split-inner{grid-template-columns:1fr}}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
   @media(max-width:620px){.row3{grid-template-columns:1fr}}
@@ -234,7 +239,7 @@ const I18N = {
     hinweiseH:"Praktische Hinweise:",
     hinweis1:"Zahlung per Überweisung vor dem Termin.",
     hinweis2:"Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.",
-    wannH:"Wann eine Beratung nicht passt",
+    wannH:`Wann eine Beratung nicht passt<span class="h3sub">Andere Hilfe ist nötig</span>`,
     excl1:'Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
     excl2:"Psychotische Erkrankungen (z. B. Schizophrenie)",
     excl3:"Akute psychische Erkrankungen ohne ärztliche Freigabe",
@@ -272,7 +277,7 @@ const I18N = {
     hinweiseH:"Praktinė informacija:",
     hinweis1:"Apmokėjimas bankiniu pavedimu prieš susitikimą.",
     hinweis2:"Nemokamas atšaukimas / perkėlimas iki 24 val. prieš susitikimą.",
-    wannH:"Kada mano konsultacijos netinka (reikalinga kitokia pagalba)",
+    wannH:`Kada mano konsultacijos netinka<span class="h3sub">Reikalinga kitokia pagalba</span>`,
     excl1:'Ūminė krizė / savižudybės mintys<span class="sub">(skubios pagalbos tel. 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
     excl2:"Psichoziniai sutrikimai (pvz., šizofrenija)",
     excl3:"Ūminiai psichikos sutrikimai be gydytojo leidimo",
@@ -303,7 +308,7 @@ function setupMore(lang){
   b.style.display=tall?'':'none';
   if(tall){ w.classList.add('collapsed'); b.setAttribute('aria-expanded','false'); b.textContent=I18N[lang].more; }
   b.onclick=()=>{ const open=w.classList.toggle('collapsed')===false;
-    w.style.maxHeight=open?w.scrollHeight+'px':''; b.setAttribute('aria-expanded',open); b.textContent=open?I18N[lang].less:I18N[lang].more; };
+    w.style.maxHeight=open?w.scrollHeight+'px':(w.dataset.ch||''); b.setAttribute('aria-expanded',open); b.textContent=open?I18N[lang].less:I18N[lang].more; };
 }
 function setLang(lang){
   document.documentElement.lang = lang;
@@ -389,6 +394,15 @@ function lockHeights(){
   const cur=document.documentElement.lang||'de', max=new Map();
   for(const l of Object.keys(I18N)){ setLang(l); els.forEach(e=>max.set(e,Math.max(max.get(e)||0,e.offsetHeight))); }
   setLang(cur); els.forEach(e=>e.style.minHeight=max.get(e)+'px');
+  // Ueberschriften links/rechts gleich hoch, rechte Karte eingeklappt so hoch wie die linke
+  const hs=[...document.querySelectorAll('.split h3')]; hs.forEach(h=>h.style.minHeight='');
+  const hm=Math.max(...hs.map(h=>h.offsetHeight)); hs.forEach(h=>h.style.minHeight=hm+'px');
+  const w=document.getElementById('exwrap'), cols=document.querySelectorAll('.split-inner > div');
+  if(w.classList.contains('collapsed') && window.innerWidth>760){
+    cols.forEach(c=>c.style.minHeight=''); w.style.maxHeight='';
+    const left=cols[0].offsetHeight, rest=cols[1].offsetHeight-w.offsetHeight;
+    const ch=Math.max(180,left-rest); w.dataset.ch=ch+'px'; w.style.maxHeight=ch+'px';
+  }
 }
 setLang('de');
 window.addEventListener('load',lockHeights);
