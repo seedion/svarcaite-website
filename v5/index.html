@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Edita Švarcaitė – Website Entwurf V5 (Einzelseite)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+  :root{
+    --navy:#1e3554; --ink:#3a4a63; --mist:#eef3f9; --mist2:#e4ecf6;
+    --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--mist);}
+  .banner{background:#fff7e0;color:#6b5000;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid #f0dca0}
+  .page{max-width:900px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 40px rgba(30,53,84,.06)}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:34px;height:34px}
+  .brand .name{font-weight:300;font-size:19px;color:var(--navy);letter-spacing:.2px;line-height:1.2}
+  .brand .subtitle{font-size:11.5px;font-weight:500;color:var(--accent);letter-spacing:.2px}
+  .langsw{display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
+  .langsw button{cursor:pointer;opacity:.45;background:none;border:none;font:inherit;color:inherit;padding:4px 2px}
+  .langsw button.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+  .hero{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:44px 40px 36px;align-items:start}
+  .photo{width:220px;height:260px;border-radius:10px;background:linear-gradient(160deg,var(--mist2),var(--mist));
+         display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:12px;text-align:center;
+         border:1px dashed var(--line)}
+  .hero h2{margin:0 0 6px;font-weight:700;font-size:21px;color:var(--navy);text-transform:none;font-family:'Montserrat',sans-serif}
+  .hero .lead{font-weight:300;font-size:15px;color:#6b7a91;margin:0 0 14px}
+  .hero p{font-size:15px;line-height:1.65;margin:0 0 12px}
+  .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border-radius:7px;font-size:14px;font-weight:600;text-decoration:none;
+       cursor:pointer;border:none;font-family:inherit}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.secondary{background:var(--mist2);color:var(--navy)}
+  .btn:active{transform:translateY(1px)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .split > div{padding:30px 40px}
+  .split > div:first-child{border-right:1px solid var(--line)}
+  .split h3{margin:0 0 14px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
+  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7}
+  .split .note{font-size:13px;color:#6b7a91;line-height:1.6}
+  .split .excl{color:#6b7a91}
+  .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
+  .consent a{color:var(--accent);text-decoration:underline}
+
+  .formwrap{padding:36px 40px 44px}
+  .formwrap h3{margin:0 0 18px;font-size:14px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;font-weight:700}
+  .radios{display:flex;gap:24px;margin-bottom:16px;font-size:14px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:620px){.row3{grid-template-columns:1fr}}
+  input[type=text],input[type=email],input[type=tel],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:14px;background:#fbfdff}
+  input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
+  textarea{resize:vertical;min-height:54px}
+  .times{display:flex;gap:18px;font-size:14px;margin:4px 0 16px;flex-wrap:wrap}
+  .consent{display:block;font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 22px}
+  .consent input{margin-right:8px}
+  .formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .err{color:#c0504d;font-size:12.5px;margin:-6px 0 14px;display:none}
+  .err.show{display:block}
+  .ok{display:none;background:var(--mist2);border-radius:8px;padding:18px 20px;font-size:14px;color:var(--navy);margin-top:6px}
+  .ok.show{display:block}
+
+  footer{display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-top:1px solid var(--line);font-size:12.5px;color:#8291a6}
+  footer a{color:#8291a6;text-decoration:none;margin-left:14px;cursor:pointer}
+  .ph{color:#b7c3d4;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="banner">Entwurf / Mockup – Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Logo ist Platzhalter bis zur Logo-Entscheidung. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
+
+<div class="page">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#1e3554" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#1e3554" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="6" fill="#1e3554"/>
+      </svg>
+      <div>
+        <div class="name">Edita Švarcaitė</div>
+        <div class="subtitle">Heilpraktikerin für Psychotherapie</div>
+      </div>
+    </div>
+    <div class="langsw">
+      <button type="button" data-lang="lt">LT</button>
+      <button type="button" data-lang="de" class="on">DE</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="photo" data-i18n="photo">Porträtfoto</div>
+    <div>
+      <h2 data-i18n="heroTitle">Beraterin für emotionale Gesundheit</h2>
+      <p class="lead" data-i18n="heroLead">mit Schwerpunkt Schematherapie</p>
+      <p data-i18n="heroP1">Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
+      <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.</p>
+      <div class="cta">
+        <button type="button" class="btn primary" id="btnKennenlern" data-i18n="btnIntro">Kennenlerngespräch buchen</button>
+        <button type="button" class="btn secondary" id="btnBeratung" data-i18n="btnSession">Beratungstermin buchen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h3 data-i18n="formateH">Formate und Honorar</h3>
+      <ul>
+        <li data-i18n="li1">Kennenlerngespräch (15–20 Min.) – kostenlos</li>
+        <li><span data-i18n="li2pre">Einzelsitzung (50 Min.) – </span><span class="ph">[Betrag]</span> €</li>
+        <li data-i18n="li3">Nur Einzelberatung für Erwachsene (ab 18 Jahren)</li>
+      </ul>
+      <p class="note">
+        <strong data-i18n="hinweiseH">Praktische Hinweise:</strong><br>
+        <span data-i18n="hinweis1">Zahlung per Überweisung vor dem Termin.</span><br>
+        <span data-i18n="hinweis2">Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.</span>
+      </p>
+    </div>
+    <div>
+      <h3 data-i18n="wannH">Wann eine Beratung nicht passt</h3>
+      <ul class="excl">
+        <li data-i18n="excl1">Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span></li>
+        <li data-i18n="excl2">Psychotische Erkrankungen (z. B. Schizophrenie)</li>
+        <li data-i18n="excl3">Akute psychische Erkrankungen ohne ärztliche Freigabe</li>
+        <li data-i18n="excl4">Akute Essstörungen</li>
+        <li data-i18n="excl5">Demenz / kognitive Störungen</li>
+        <li data-i18n="excl6">Aktive Suchterkrankungen</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="formwrap" id="terminanfrage">
+    <h3 data-i18n="terminH">Terminanfrage</h3>
+    <form id="anfrageForm">
+      <div class="radios">
+        <label><input type="radio" name="art" value="intro" checked> <span data-i18n="radio1">Kennenlerngespräch (kostenlos)</span></label>
+        <label><input type="radio" name="art" value="session"> <span data-i18n="radio2pre">Einzelberatung (</span><span class="ph">[Betrag]</span> €)</label>
+      </div>
+      <div class="row3">
+        <input type="text" id="fVorname" required data-i18n-ph="phVorname" placeholder="Vorname *">
+        <input type="email" id="fEmail" required data-i18n-ph="phEmail" placeholder="E-Mail-Adresse *">
+        <input type="tel" id="fTelefon" data-i18n-ph="phTelefon" placeholder="Telefon (optional)">
+      </div>
+      <textarea id="fThema" maxlength="150" data-i18n-ph="phThema" placeholder="Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)"></textarea>
+      <div class="times">
+        <span data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
+        <label><input type="checkbox"> <span data-i18n="vormittags">Vormittags</span></label>
+        <label><input type="checkbox"> <span data-i18n="nachmittags">Nachmittags</span></label>
+        <label><input type="checkbox"> <span data-i18n="abends">Abends</span></label>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="fConsent">
+        <span data-i18n="consentTxt">Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
+      </label>
+      <div class="err" id="formErr" data-i18n="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
+      <div class="formfoot">
+        <button type="submit" class="btn primary" data-i18n="sendBtn">Anfrage senden</button>
+      </div>
+      <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.</div>
+    </form>
+  </section>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="6" fill="#8291a6"/>
+      </svg>
+      © 2026 Edita Švarcaitė
+    </div>
+    <div><a href="impressum.html" data-i18n="impressum">Impressum</a><a href="datenschutz.html" data-i18n="datenschutz">Datenschutz</a></div>
+  </footer>
+</div>
+
+<script>
+const I18N = {
+  de: {
+    photo:"Porträtfoto",
+    heroTitle:"Beraterin für emotionale Gesundheit",
+    heroLead:"mit Schwerpunkt Schematherapie",
+    heroP1:"Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.",
+    heroP2:'Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.',
+    btnIntro:"Kennenlerngespräch buchen",
+    btnSession:"Beratungstermin buchen",
+    formateH:"Formate und Honorar",
+    li1:"Kennenlerngespräch (15–20 Min.) – kostenlos",
+    li2pre:"Einzelsitzung (50 Min.) – ",
+    li3:"Nur Einzelberatung für Erwachsene (ab 18 Jahren)",
+    hinweiseH:"Praktische Hinweise:",
+    hinweis1:"Zahlung per Überweisung vor dem Termin.",
+    hinweis2:"Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.",
+    wannH:"Wann eine Beratung nicht passt",
+    excl1:'Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
+    excl2:"Psychotische Erkrankungen (z. B. Schizophrenie)",
+    excl3:"Akute psychische Erkrankungen ohne ärztliche Freigabe",
+    excl4:"Akute Essstörungen",
+    excl5:"Demenz / kognitive Störungen",
+    excl6:"Aktive Suchterkrankungen",
+    terminH:"Terminanfrage",
+    radio1:"Kennenlerngespräch (kostenlos)",
+    radio2pre:"Einzelberatung (",
+    phVorname:"Vorname *",
+    phEmail:"E-Mail-Adresse *",
+    phTelefon:"Telefon (optional)",
+    phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
+    zeitLabel:"Bevorzugte Zeit (MEZ):",
+    vormittags:"Vormittags", nachmittags:"Nachmittags", abends:"Abends",
+    consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
+    formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
+    sendBtn:"Anfrage senden",
+    formOk:'Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.',
+    impressum:"Impressum", datenschutz:"Datenschutz"
+  },
+  lt: {
+    photo:"Portretinė nuotrauka",
+    heroTitle:"Emocinės sveikatos konsultantė",
+    heroLead:"Specializacija – schemų terapija",
+    heroP1:"Dirbu su suaugusiais, kurie nori pakeisti pasikartojančius gyvenimo scenarijus ir atgauti vidinę pusiausvyrą.",
+    heroP2:'Gyvenu ir dirbu Vokietijoje – čia esu įgijusi valstybinį leidimą konsultuoti psichikos sveikatos klausimais (Heilpraktikerin für Psychotherapie) bei baigusi schemų terapijos mokymus. Individualias konsultacijas teikiu nuotoliniu būdu (online).',
+    btnIntro:"Užsiregistruoti pažintiniam pokalbiui",
+    btnSession:"Užsiregistruoti konsultacijai",
+    formateH:"Formatai ir įkainiai",
+    li1:"Pažintinis pokalbis (15–20 min.) – nemokamas",
+    li2pre:"Individuali sesija (50 min.) – ",
+    li3:"Konsultuojami tik suaugę asmenys (nuo 18 metų)",
+    hinweiseH:"Praktinė informacija:",
+    hinweis1:"Apmokėjimas bankiniu pavedimu prieš susitikimą.",
+    hinweis2:"Nemokamas atšaukimas / perkėlimas iki 24 val. prieš susitikimą.",
+    wannH:"Kada konsultacija netinka",
+    excl1:'Ūminė krizė / savižudybės mintys<span class="sub">(skubios pagalbos tel. 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
+    excl2:"Psichoziniai sutrikimai (pvz., šizofrenija)",
+    excl3:"Ūminiai psichikos sutrikimai be gydytojo leidimo",
+    excl4:"Ūminiai valgymo sutrikimai",
+    excl5:"Demencija / pažinimo sutrikimai",
+    excl6:"Aktyvios priklausomybės",
+    terminH:"Registracija",
+    radio1:"Pažintinis pokalbis (nemokamas)",
+    radio2pre:"Individuali konsultacija (",
+    phVorname:"Vardas *",
+    phEmail:"El. pašto adresas *",
+    phTelefon:"Telefonas (neprivaloma)",
+    phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
+    zeitLabel:"Pageidaujamas laikas (CET):",
+    vormittags:"Ryte", nachmittags:"Popiet", abends:"Vakare",
+    consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada konsultacija netinka" nurodytų priežasčių.',
+    formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
+    sendBtn:"Siųsti užklausą",
+    formOk:'Ačiū! Jūsų el. pašto programa turėjo atsidaryti su iš anksto užpildyta užklausa – prašome ten paspausti „Siųsti".',
+    impressum:"Teisinė informacija", datenschutz:"Duomenų apsauga"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(I18N[lang][key] !== undefined) el.setAttribute('placeholder', I18N[lang][key]);
+  });
+  document.querySelectorAll('.langsw button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang === lang);
+  });
+}
+document.querySelectorAll('.langsw button').forEach(b=>{
+  b.addEventListener('click', ()=> setLang(b.dataset.lang));
+});
+
+function selectArtAndScroll(value){
+  document.querySelector(`input[name="art"][value="${value}"]`).checked = true;
+  document.getElementById('terminanfrage').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
+document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
+
+// TESTMODUS: Empfänger/CC auf Test-Adressen gesetzt. Für den Live-Betrieb
+// PRAXIS_EMAIL wieder auf 'edita@svarcaite.de' setzen und TEST_MODE auf false.
+const TEST_MODE = true;
+const PRAXIS_EMAIL = TEST_MODE ? 'edituka@gmail.com' : 'edita@svarcaite.de';
+const TEST_CC = 'wolframklug@gmail.com';
+
+document.getElementById('anfrageForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const vor = document.getElementById('fVorname');
+  const mail = document.getElementById('fEmail');
+  const tel = document.getElementById('fTelefon');
+  const thema = document.getElementById('fThema');
+  const consent = document.getElementById('fConsent');
+  const err = document.getElementById('formErr');
+  const ok = document.getElementById('formOk');
+  let valid = true;
+  [vor, mail].forEach(f=>{
+    if(!f.value.trim()){ f.classList.add('invalid'); valid = false; } else { f.classList.remove('invalid'); }
+  });
+  if(!consent.checked) valid = false;
+  if(!valid){
+    err.classList.add('show');
+    ok.classList.remove('show');
+    return;
+  }
+  err.classList.remove('show');
+
+  const art = this.querySelector('input[name="art"]:checked');
+  const artLabel = art && art.value === 'session' ? 'Einzelberatung' : 'Kennenlerngespräch';
+  const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]:checked'))
+    .map(cb => cb.closest('label').textContent.trim()).join(', ') || '–';
+
+  const subjectPrefix = TEST_MODE ? '[TEST] ' : '';
+  const subject = `${subjectPrefix}Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
+  const body =
+`${TEST_MODE ? 'DIES IST EIN TEST – keine echte Terminanfrage.\n\n' : ''}Art: ${artLabel}
+Vorname: ${vor.value.trim()}
+E-Mail: ${mail.value.trim()}
+Telefon: ${tel.value.trim() || '–'}
+Bevorzugte Zeit: ${zeiten}
+
+Thema:
+${thema.value.trim() || '–'}`;
+
+  const ccParam = TEST_MODE ? `&cc=${encodeURIComponent(TEST_CC)}` : '';
+  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}${ccParam}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+
+  ok.classList.add('show');
+});
+
+setLang('de');
+</script>
+
+</body>
+</html>
