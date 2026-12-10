@@ -231,7 +231,7 @@
         <span data-i18n="consentTxt">Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
       </label>
       <input type="text" id="fRef" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="err" id="formErr" data-i18n="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
+      <div class="err" id="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
       <div class="formfoot">
         <button type="submit" class="btn primary" data-i18n="sendBtn">Anfrage senden</button>
       </div>
@@ -289,7 +289,7 @@ const I18N = {
     zeitLabel:"Bevorzugte Zeit (MEZ):",
     vormittags:`<span class="t1">Werktags vormittags</span> <span class="t2">bis 12:00</span>`, nachmittags:`<span class="t1">Werktags tagsüber</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Werktags abends</span> <span class="t2">ab 17:00</span>`,
     consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
-    formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
+    formErr:"Bitte noch ergänzen:", eVor:"Vorname", eMail:"E-Mail-Adresse", eMailBad:"gültige E-Mail-Adresse", eCons:"Bedingungen bestätigen",
     sendBtn:"Anfrage senden",
     formOk:'Danke! Ihre Anfrage wurde gesendet und ich melde mich so bald wie möglich bei Ihnen.',
     formSendErr:'Das Senden hat leider nicht geklappt. Bitte schreiben Sie direkt an edita@svarcaite.de.',
@@ -328,7 +328,7 @@ const I18N = {
     zeitLabel:"Pageidaujamas laikas (CET):",
     vormittags:`<span class="t1">Darbo dienomis ryte</span> <span class="t2">iki 12:00</span>`, nachmittags:`<span class="t1">Darbo dienomis dieną</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Darbo dienomis vakare</span> <span class="t2">po 17:00</span>`,
     consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
-    formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
+    formErr:"Prašome papildyti:", eVor:"vardas", eMail:"el. paštas", eMailBad:"teisingas el. paštas", eCons:"patvirtinti sąlygas",
     sendBtn:"Siųsti užklausą",
     formOk:'Ačiū! Jūsų užklausa išsiųsta, ir aš susisieksiu su Jumis kuo greičiau.',
     formSendErr:'Deja, nepavyko išsiųsti. Prašome parašyti tiesiogiai adresu edita@svarcaite.de.',
@@ -384,12 +384,17 @@ document.getElementById('anfrageForm').addEventListener('submit', function(e){
   const consent = document.getElementById('fConsent');
   const err = document.getElementById('formErr');
   const ok = document.getElementById('formOk');
-  let valid = true;
-  [vor, mail].forEach(f=>{
-    if(!f.value.trim()){ f.classList.add('invalid'); valid = false; } else { f.classList.remove('invalid'); }
-  });
-  if(!consent.checked) valid = false;
+  const T = I18N[document.documentElement.lang] || I18N.de;
+  const missing = [];
+  if(!vor.value.trim()){ vor.classList.add('invalid'); missing.push(T.eVor); } else { vor.classList.remove('invalid'); }
+  const mv = mail.value.trim();
+  if(!mv){ mail.classList.add('invalid'); missing.push(T.eMail); }
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mv)){ mail.classList.add('invalid'); missing.push(T.eMailBad); }
+  else { mail.classList.remove('invalid'); }
+  if(!consent.checked) missing.push(T.eCons);
+  const valid = missing.length === 0;
   if(!valid){
+    err.textContent = T.formErr + ' ' + missing.join(', ');
     err.classList.add('show');
     ok.classList.remove('show');
     return;
