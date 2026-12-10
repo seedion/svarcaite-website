@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Edita Švarcaitė – Website Entwurf V6 (wie V5, fuers Handy optimiert)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+  :root{
+    --navy:#1e3554; --ink:#3a4a63; --mist:#eef3f9; --mist2:#e4ecf6;
+    --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--paper);}
+  .banner{background:#fff7e0;color:#6b5000;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid #f0dca0}
+  .page{max-width:960px;margin:0 auto;background:var(--paper);min-height:100vh}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;background:var(--paper)}
+  @media(max-width:980px){header{padding-left:20px;padding-right:20px}}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .logo-badge{width:46px;height:46px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand .logo-full{height:50px;width:auto;display:block}
+  .brand .name{font-weight:600;font-size:18px;color:var(--navy);letter-spacing:.1px;line-height:1.3}
+  .brand .subtitle{font-size:11.5px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+  .langsw{display:flex;gap:6px;font-size:12.5px;font-weight:600;color:var(--navy);background:var(--mist2);padding:4px;border-radius:999px}
+  .langsw button{cursor:pointer;background:none;border:none;font:inherit;color:var(--accent);padding:6px 14px;border-radius:999px}
+  .langsw button.on{background:var(--navy);color:#fff}
+
+  .hero{background:var(--mist);padding:48px 40px 52px;border-radius:16px}
+  .hero-inner{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center;max-width:900px;margin:0 auto}
+  .photo{width:200px;height:246px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 8px 24px rgba(30,53,84,.12)}
+  .hero h2{margin:0 0 10px;font-weight:600;font-size:21px;color:var(--navy);text-transform:none;font-family:'Montserrat',sans-serif}
+  .hero .lead{font-weight:400;font-size:14.5px;color:#6b7a91;margin:0 0 16px}
+  .hero p{font-size:15px;line-height:1.65;margin:0 0 12px}
+  .hero-inner > div:last-child{display:flex;flex-direction:column}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:20px}
+  .cta .btn{flex:1 1 300px;text-align:center;white-space:nowrap}
+  @media(max-width:420px){.cta .btn{white-space:normal;flex-basis:100%}}
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;
+       cursor:pointer;font-family:inherit;transition:transform .1s}
+  .btn.primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+  .btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .btn:active{transform:translateY(1px)}
+
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 8px}
+
+  .split{background:#fff;padding:28px 0}
+  .split-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .split-inner > div{background:#fff;border:1px solid #e1e8f1;border-radius:16px;padding:30px 32px;display:flex;flex-direction:column}
+  .split h3{margin:0 0 18px;font-size:21px;color:var(--navy);font-weight:600;line-height:1.25}
+  .split .h3sub{display:block;font-size:14px;font-weight:500;color:#6b7a91;margin-top:6px}
+  .split ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.7;color:var(--ink)}
+  .split ul li{margin-bottom:8px}
+  .split .note{font-size:14px;color:var(--ink);line-height:1.7;margin-top:auto;padding-top:14px;border-top:1px solid #e1e8f1}
+  .split .note strong{color:var(--navy)}
+  .split .excl{color:var(--ink)}
+  .split .excl .sub{display:block;font-size:12px;color:#8291a6;margin-top:2px}
+  .split .excl p{font-size:14px;line-height:1.7;margin:0 0 10px}
+  .split .excl li{margin-bottom:8px}
+  .split .excl ul.help{margin:6px 0 4px;padding-left:16px}
+  .split .excl ul.help li{margin-bottom:3px}
+  .split .excl a{color:var(--accent)}
+  .split .excl strong{white-space:nowrap}
+  .exwrap{position:relative;overflow:hidden;transition:max-height .35s ease}
+  .exwrap.collapsed{max-height:250px}
+  .exwrap.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .more{align-self:flex-start;cursor:pointer;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-top:8px;
+    font:600 12.5px 'Montserrat',sans-serif;color:var(--accent)}
+  .more:hover{border-color:var(--accent)}
+  .consent a{color:var(--accent);text-decoration:underline}
+
+  .formwrap{background:var(--mist);padding:46px 40px 50px;border-radius:16px}
+  .formwrap-inner{max-width:760px;margin:0 auto}
+  .formwrap h3{margin:0 0 20px;font-size:22px;color:var(--navy);font-weight:600}
+  .radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-bottom:16px;font-size:14px}
+  .radios label{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+  .radios input{margin:2px 0 0;flex-shrink:0}
+  @media(max-width:620px){.radios{grid-template-columns:1fr}}
+  @media(max-width:760px){.split-inner{grid-template-columns:1fr}}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:620px){.row3{grid-template-columns:1fr}}
+  input[type=text],input[type=email],input[type=tel],textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+  input.invalid,textarea.invalid{border-color:#c0504d;background:#fdf3f2}
+  textarea{resize:vertical;min-height:54px}
+  .times{margin:6px 0 16px;font-size:14px}
+  .times .tlabel{display:block;margin-bottom:8px}
+  .topts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .topts label{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;cursor:pointer;line-height:1.4}
+  .topts label:has(input:checked){border-color:var(--navy)}
+  .topts input{margin:2px 0 0;flex-shrink:0}
+  .topts .t1{display:block}
+  .topts .t2{display:block;color:#6b7a91;font-size:13px}
+  @media(max-width:620px){.topts{grid-template-columns:1fr}}
+  .consent{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:#6b7a91;line-height:1.55;margin:14px 0 22px}
+  .consent input{margin:2px 0 0;flex-shrink:0}
+  .formfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .err{color:#c0504d;font-size:12.5px;margin:-6px 0 14px;display:none}
+  .err.show{display:block}
+  .ok{display:none;background:var(--mist2);border-radius:8px;padding:18px 20px;font-size:14px;color:var(--navy);margin-top:6px}
+  .ok.show{display:block}
+
+  footer{display:flex;align-items:center;justify-content:space-between;padding:24px 40px;font-size:12.5px;color:#8291a6;background:#fff}
+  footer a{color:#8291a6;text-decoration:none;margin-left:14px;cursor:pointer}
+  .ph{color:#b7c3d4;font-style:italic}
+
+  @media(max-width:700px){
+    .page{padding:0 12px}
+    .banner{font-size:12px;padding:8px 14px;line-height:1.45}
+    header{padding:12px 6px}
+    .brand .logo-full{height:38px}
+    @media(max-width:360px){.brand .logo-full{height:31px}.langsw button{padding:9px 12px}}
+    .langsw button{padding:9px 15px}
+    .hero{padding:26px 20px 30px;border-radius:14px}
+    .hero-inner{grid-template-columns:1fr;gap:22px}
+    .photo{width:min(220px,64%);height:auto;aspect-ratio:200/246;margin:0 auto}
+    .hero p{font-size:15.5px}
+    .cta{padding-top:14px}
+    .cta .btn{flex-basis:100%;white-space:normal;padding:14px 20px}
+    .split{padding:18px 0}
+    .split-inner{gap:16px}
+    .split-inner > div{padding:24px 20px}
+    .split h3{font-size:20px}
+    .formwrap{padding:28px 18px 32px;border-radius:14px}
+    .formwrap h3{font-size:21px}
+    .row2{grid-template-columns:1fr}
+    input[type=text],input[type=email],input[type=tel],textarea{font-size:16px;padding:13px 14px}
+    .radios label{padding:5px 0}
+    .topts label{padding:13px 14px;font-size:14px}
+    .consent{font-size:13px}
+    .formfoot .btn{flex:1 1 100%;text-align:center;padding:14px 20px}
+    footer{flex-direction:column;gap:10px;padding:20px 12px;text-align:center}
+    footer a{margin:0 7px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">Entwurf V6 – wie V5, zusätzlich fürs Handy optimiert. Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
+
+<div class="page">
+  <header>
+    <div class="brand"><svg class="logo-full" viewBox="58 48 580 104" role="img" aria-label="Edita Švarcaitė" xmlns="http://www.w3.org/2000/svg"><g fill="#21344c">
+  <circle cx="106.5" cy="101.5" r="44.5"/>
+  <circle cx="106.5" cy="101" r="10.5" fill="#fff"/>
+  <g stroke="#21344c" stroke-width="3.4" stroke-linecap="round">
+    <line x1="184" y1="75.5" x2="229" y2="75.5"/>
+    <line x1="175" y1="101.5" x2="238" y2="101.5"/>
+    <line x1="166.5" y1="127" x2="247.5" y2="127"/>
+  </g>
+  <ellipse cx="303.5" cy="125" rx="45" ry="21.5"/>
+  <ellipse cx="303.5" cy="122.5" rx="10" ry="6" fill="#fff"/>
+  <ellipse cx="303.5" cy="97" rx="38.5" ry="17.5" stroke="#fff" stroke-width="2.6"/>
+  <ellipse cx="303.5" cy="94.5" rx="8" ry="5" fill="#fff"/>
+  <ellipse cx="303.5" cy="73" rx="28.5" ry="15" stroke="#fff" stroke-width="2.6"/>
+  <ellipse cx="303.5" cy="71.5" rx="5.8" ry="3.6" fill="#fff"/>
+</g><text x="366" y="113" font-family="Montserrat,sans-serif" font-weight="400" font-size="39" fill="#21344c" textLength="266" lengthAdjust="spacingAndGlyphs">Edita Švarcaitė</text>
+
+</svg></div>
+    <div class="langsw">
+      <button type="button" data-lang="lt">LT</button>
+      <button type="button" data-lang="de" class="on">DE</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="photo" src="img/edita-svarcaite.jpg" srcset="img/edita-svarcaite.jpg 520w, img/edita-svarcaite@2x.jpg 1040w" sizes="200px" width="200" height="246" alt="Edita Švarcaitė">
+      <div>
+        <h2 data-i18n="heroTitle">Beraterin für emotionale Gesundheit</h2>
+        <p class="lead" data-i18n="heroLead">mit Schwerpunkt Schematherapie</p>
+        <p data-i18n="heroP1">Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.</p>
+        <p data-i18n="heroP2">Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.</p>
+        <div class="cta">
+          <button type="button" class="btn primary" id="btnKennenlern" data-i18n="btnIntro">Kennenlerngespräch buchen</button>
+          <button type="button" class="btn secondary" id="btnBeratung" data-i18n="btnSession">Beratungstermin buchen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="split-inner">
+    <div>
+      <h3 data-i18n="formateH">Formate und Honorar</h3>
+      <ul>
+        <li data-i18n="li1">Kennenlerngespräch (15–20 Min.) – kostenlos</li>
+        <li data-i18n="li2">Einzelsitzung (50 Min.) – 80 €</li>
+        <li data-i18n="li3">Nur Einzelberatung für Erwachsene (ab 18 Jahren)</li>
+      </ul>
+      <p class="note">
+        <strong data-i18n="hinweiseH">Praktische Hinweise:</strong><br>
+        <span data-i18n="hinweis1">Zahlung per Überweisung vor dem Termin.</span><br>
+        <span data-i18n="hinweis2">Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.</span>
+      </p>
+    </div>
+    <div>
+      <h3 data-i18n="wannH">Wann eine Beratung nicht passt</h3>
+      <div class="exwrap" id="exwrap"><div class="excl" data-i18n="exclBlock"></div></div>
+      <button type="button" class="more" id="moreBtn" aria-expanded="false" data-i18n="more">Mehr anzeigen</button>
+    </div>
+    </div>
+  </section>
+
+  <section class="formwrap" id="terminanfrage">
+    <div class="formwrap-inner">
+    <h3 data-i18n="terminH">Terminanfrage</h3>
+    <form id="anfrageForm">
+      <div class="radios">
+        <label><input type="radio" name="art" value="intro" checked> <span data-i18n="radio1">Kennenlerngespräch (kostenlos)</span></label>
+        <label><input type="radio" name="art" value="session"> <span data-i18n="radio2">Einzelberatung (80 €)</span></label>
+      </div>
+      <div class="row3">
+        <input type="text" id="fVorname" required data-i18n-ph="phVorname" placeholder="Vorname *">
+        <input type="email" id="fEmail" required data-i18n-ph="phEmail" placeholder="E-Mail-Adresse *">
+        <input type="tel" id="fTelefon" data-i18n-ph="phTelefon" placeholder="Telefon (optional)">
+      </div>
+      <textarea id="fThema" maxlength="150" data-i18n-ph="phThema" placeholder="Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)"></textarea>
+      <div class="times">
+        <span class="tlabel" data-i18n="zeitLabel">Bevorzugte Zeit (MEZ):</span>
+        <div class="topts">
+          <label><input type="checkbox"> <span data-i18n="vormittags"></span></label>
+          <label><input type="checkbox"> <span data-i18n="nachmittags"></span></label>
+          <label><input type="checkbox"> <span data-i18n="abends"></span></label>
+        </div>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="fConsent">
+        <span data-i18n="consentTxt">Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
+      </label>
+      <div class="err" id="formErr" data-i18n="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
+      <div class="formfoot">
+        <button type="submit" class="btn primary" data-i18n="sendBtn">Anfrage senden</button>
+      </div>
+      <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.</div>
+    </form>
+    </div>
+  </section>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="13.5" fill="none" stroke="#8291a6" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="6" fill="#8291a6"/>
+      </svg>
+      © 2026 Edita Švarcaitė
+    </div>
+    <div><a href="impressum.html" data-i18n="impressum">Impressum</a><a href="datenschutz.html" data-i18n="datenschutz">Datenschutz</a></div>
+  </footer>
+</div>
+
+<script>
+const I18N = {
+  de: {
+    exclBlock:`<ul><li>Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span></li><li>Psychotische Erkrankungen (z. B. Schizophrenie)</li><li>Akute psychische Erkrankungen ohne ärztliche Freigabe</li><li>Akute Essstörungen</li><li>Demenz / kognitive Störungen</li><li>Aktive Suchterkrankungen</li></ul>`, more:"Mehr anzeigen", less:"Weniger anzeigen",
+    photo:"Porträtfoto",
+    heroTitle:"Beraterin für emotionale Gesundheit",
+    heroLead:"mit Schwerpunkt Schematherapie",
+    heroP1:"Ich begleite Erwachsene dabei, wiederkehrende Lebensmuster zu erkennen, zu verändern und innere Balance wiederzufinden.",
+    heroP2:'Ich lebe und arbeite in Deutschland, verfüge über die staatliche Erlaubnis zur Ausübung der Heilkunde auf dem Gebiet der Psychotherapie (Heilpraktikerin für Psychotherapie) sowie eine entsprechende Weiterbildung. Einzelsitzungen biete ich auch online an.',
+    btnIntro:"Kennenlerngespräch buchen",
+    btnSession:"Beratungstermin buchen",
+    formateH:"Formate und Honorar",
+    li1:"Kennenlerngespräch (15–20 Min.) – kostenlos",
+    li2:"Einzelsitzung (50 Min.) – 80 €",
+    li3:"Nur Einzelberatung für Erwachsene (ab 18 Jahren)",
+    hinweiseH:"Praktische Hinweise:",
+    hinweis1:"Zahlung per Überweisung vor dem Termin.",
+    hinweis2:"Kostenfreie Absage/Verschiebung bis 24 Std. vor dem Termin.",
+    wannH:`Wann eine Beratung nicht passt<span class="h3sub">Andere Hilfe ist nötig</span>`,
+    excl1:'Akute Krise / Suizidgedanken<span class="sub">(Notruf 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
+    excl2:"Psychotische Erkrankungen (z. B. Schizophrenie)",
+    excl3:"Akute psychische Erkrankungen ohne ärztliche Freigabe",
+    excl4:"Akute Essstörungen",
+    excl5:"Demenz / kognitive Störungen",
+    excl6:"Aktive Suchterkrankungen",
+    terminH:"Terminanfrage",
+    radio1:"Kennenlerngespräch (kostenlos)",
+    radio2:"Einzelberatung (80 €)",
+    phVorname:"Vorname *",
+    phEmail:"E-Mail-Adresse *",
+    phTelefon:"Telefon (optional)",
+    phThema:"Thema kurz in 1–2 Sätzen beschreiben (max. 150 Zeichen)",
+    zeitLabel:"Bevorzugte Zeit (MEZ):",
+    vormittags:`<span class="t1">Werktags vormittags</span> <span class="t2">bis 12:00</span>`, nachmittags:`<span class="t1">Werktags tagsüber</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Werktags abends</span> <span class="t2">ab 17:00</span>`,
+    consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
+    formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
+    sendBtn:"Anfrage senden",
+    formOk:'Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.',
+    impressum:"Impressum", datenschutz:"Datenschutz"
+  },
+  lt: {
+    exclBlock:`<p>Nuotolinis konsultavimas schemų terapijos metodu yra skirtas suaugusiesiems, kurie šiuo metu jaučiasi pakankamai stabilūs kasdienybėje, kad galėtų ramiai reflektuoti ir dirbti su savo emocijomis bei elgesio modeliais. Šiuo metu nekonsultuoju, jei:</p><ul><li>Išgyvenate ūmią emocinę krizę arba turite ketinimų nusižudyti – nuotolinės konsultacijos nėra skubios pagalbos priemonė. Jei šiuo metu jaučiatės nesaugiai ar kyla savižudybės ketinimų, nedelsdami kreipkitės skubios pagalbos:<ul class="help"><li>Skubios pagalbos tarnybų numeriu <a href="tel:112"><strong>112</strong></a></li><li>Į visą parą veikiančią emocinės paramos liniją „Vilties linija“ – tel. <a href="tel:116123"><strong>116 123</strong></a> (daugiau pagalbos kontaktų Lietuvoje rasite svetainėje <a href="https://pagalbasau.lt" target="_blank" rel="noopener">pagalbasau.lt</a>)</li><li>Jei gyvenate Vokietijoje – „TelefonSeelsorge“ (visą parą, nemokamai): tel. <a href="tel:+498001110111"><strong>0800 111 0 111</strong></a> arba <a href="tel:+498001110222"><strong>0800 111 0 222</strong></a></li></ul></li><li>Turite gydytojo diagnozuotą psichozinio spektro sutrikimą (pvz., šizofreniją, šizoafektinį sutrikimą ar patiriate psichozės epizodus) – šiais atvejais schemų terapijos metodas netaikomas ir reikalinga specializuota gydytojo psichiatro priežiūra.</li><li>Turite kitą paūmėjusį psichikos sutrikimą (pvz., sunkios formos depresiją, bipolinį sutrikimą), reikalaujantį aktyvaus medicininio gydymo. <span class="sub">Pastaba: kai būklė yra stabilizuota ir gydantis gydytojas psichiatras pritaria, emocinis palydėjimas sveikimo kelyje schemų terapijos metodu yra galimas.</span></li><li>Susiduriate su ūmiu valgymo sutrikimu (pvz., anoreksija, bulimija), reikalaujančiu medicininio stebėjimo. <span class="sub">Jei būklė stabilizuota ir gydantis gydytojas pritaria – galimas palydėjimas sveikimo kelyje.</span></li><li>Yra nustatyta demencija ar kiti ryškūs atminties bei dėmesio sutrikimai, dėl kurių sudėtinga susikaupti ir nuosekliai dirbti su savo patirtimi.</li><li>Šiuo metu vartojate alkoholį, narkotines medžiagas ar raminamuosius vaistus be gydytojo priežiūros (aktyvios priklausomybės atveju) – darbui su schemomis būtinas blaivumas ir stabilumas.</li><li>Ieškote porų, šeimos ar vaikų ir paauglių konsultavimo – dirbu tik individualiai su suaugusiaisiais (nuo 18 metų).</li></ul>`, more:"Rodyti daugiau", less:"Rodyti mažiau",
+    photo:"Portretinė nuotrauka",
+    heroTitle:"Emocinės sveikatos konsultantė",
+    heroLead:"Specializacija – schemų terapija",
+    heroP1:"Dirbu su suaugusiais, kurie nori pakeisti pasikartojančius gyvenimo scenarijus ir atgauti vidinę pusiausvyrą.",
+    heroP2:'Gyvenu ir dirbu Vokietijoje – čia esu įgijusi valstybinį leidimą konsultuoti psichikos sveikatos klausimais (Heilpraktikerin für Psychotherapie) bei baigusi schemų terapijos mokymus. Individualias konsultacijas teikiu nuotoliniu būdu (online).',
+    btnIntro:"Užsiregistruoti pažintiniam pokalbiui",
+    btnSession:"Užsiregistruoti konsultacijai",
+    formateH:"Formatai ir įkainiai",
+    li1:"Pažintinis pokalbis (15–20 min.) – nemokamas (nuotoliniu būdu)",
+    li2:"Individuali sesija (50 min.) – 80 €",
+    li3:"Konsultuojami tik suaugę asmenys (nuo 18 metų)",
+    hinweiseH:"Praktinė informacija:",
+    hinweis1:"Apmokėjimas bankiniu pavedimu prieš susitikimą.",
+    hinweis2:"Nemokamas atšaukimas / perkėlimas iki 24 val. prieš susitikimą.",
+    wannH:`Kada mano konsultacijos netinka<span class="h3sub">Reikalinga kitokia pagalba</span>`,
+    excl1:'Ūminė krizė / savižudybės mintys<span class="sub">(skubios pagalbos tel. 112, TelefonSeelsorge: 0800 111 0 111 / 0800 111 0 222)</span>',
+    excl2:"Psichoziniai sutrikimai (pvz., šizofrenija)",
+    excl3:"Ūminiai psichikos sutrikimai be gydytojo leidimo",
+    excl4:"Ūminiai valgymo sutrikimai",
+    excl5:"Demencija / pažinimo sutrikimai",
+    excl6:"Aktyvios priklausomybės",
+    terminH:"Registracija",
+    radio1:"Pažintinis pokalbis (nemokamai nuotoliniu būdu)",
+    radio2:"Individuali konsultacija (80 €)",
+    phVorname:"Vardas *",
+    phEmail:"El. pašto adresas *",
+    phTelefon:"Telefonas (neprivaloma)",
+    phThema:"Trumpai aprašykite temą 1–2 sakiniais (iki 150 ženklų)",
+    zeitLabel:"Pageidaujamas laikas (CET):",
+    vormittags:`<span class="t1">Darbo dienomis ryte</span> <span class="t2">iki 12:00</span>`, nachmittags:`<span class="t1">Darbo dienomis dieną</span> <span class="t2">12:00–17:00</span>`, abends:`<span class="t1">Darbo dienomis vakare</span> <span class="t2">po 17:00</span>`,
+    consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
+    formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
+    sendBtn:"Siųsti užklausą",
+    formOk:'Ačiū! Jūsų el. pašto programa turėjo atsidaryti su iš anksto užpildyta užklausa – prašome ten paspausti „Siųsti".',
+    impressum:"Teisinė informacija", datenschutz:"Duomenų apsauga"
+  }
+};
+
+function setupMore(lang){
+  const w=document.getElementById('exwrap'), b=document.getElementById('moreBtn');
+  w.classList.remove('collapsed'); w.style.maxHeight='';
+  const tall=w.scrollHeight>300;
+  b.style.display=tall?'':'none';
+  if(tall){ w.classList.add('collapsed'); b.setAttribute('aria-expanded','false'); b.textContent=I18N[lang].more; }
+  b.onclick=()=>{ const open=w.classList.toggle('collapsed')===false;
+    w.style.maxHeight=open?w.scrollHeight+'px':(w.dataset.ch||''); b.setAttribute('aria-expanded',open); b.textContent=open?I18N[lang].less:I18N[lang].more; };
+}
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(I18N[lang][key] !== undefined) el.setAttribute('placeholder', I18N[lang][key]);
+  });
+  document.querySelectorAll('.langsw button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang === lang);
+  });
+  setupMore(lang);
+}
+document.querySelectorAll('.langsw button').forEach(b=>{
+  b.addEventListener('click', ()=> setLang(b.dataset.lang));
+});
+
+function selectArtAndScroll(value){
+  document.querySelector(`input[name="art"][value="${value}"]`).checked = true;
+  document.getElementById('terminanfrage').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
+document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
+
+// TESTMODUS: Empfänger/CC auf Test-Adressen gesetzt. Für den Live-Betrieb
+// PRAXIS_EMAIL wieder auf 'edita@svarcaite.de' setzen und TEST_MODE auf false.
+const TEST_MODE = true;
+const PRAXIS_EMAIL = TEST_MODE ? 'edituka@gmail.com' : 'edita@svarcaite.de';
+const TEST_CC = 'wolframklug@gmail.com';
+
+document.getElementById('anfrageForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const vor = document.getElementById('fVorname');
+  const mail = document.getElementById('fEmail');
+  const tel = document.getElementById('fTelefon');
+  const thema = document.getElementById('fThema');
+  const consent = document.getElementById('fConsent');
+  const err = document.getElementById('formErr');
+  const ok = document.getElementById('formOk');
+  let valid = true;
+  [vor, mail].forEach(f=>{
+    if(!f.value.trim()){ f.classList.add('invalid'); valid = false; } else { f.classList.remove('invalid'); }
+  });
+  if(!consent.checked) valid = false;
+  if(!valid){
+    err.classList.add('show');
+    ok.classList.remove('show');
+    return;
+  }
+  err.classList.remove('show');
+
+  const art = this.querySelector('input[name="art"]:checked');
+  const artLabel = art && art.value === 'session' ? 'Einzelberatung' : 'Kennenlerngespräch';
+  const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]:checked'))
+    .map(cb => cb.closest('label').textContent.trim()).join(', ') || '–';
+
+  const subjectPrefix = TEST_MODE ? '[TEST] ' : '';
+  const subject = `${subjectPrefix}Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
+  const body =
+`${TEST_MODE ? 'DIES IST EIN TEST – keine echte Terminanfrage.\n\n' : ''}Art: ${artLabel}
+Vorname: ${vor.value.trim()}
+E-Mail: ${mail.value.trim()}
+Telefon: ${tel.value.trim() || '–'}
+Bevorzugte Zeit: ${zeiten}
+
+Thema:
+${thema.value.trim() || '–'}`;
+
+  const ccParam = TEST_MODE ? `&cc=${encodeURIComponent(TEST_CC)}` : '';
+  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}${ccParam}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+
+  ok.classList.add('show');
+});
+
+// Hoehen beider Sprachen angleichen, damit beim Umschalten nichts springt
+function lockHeights(){
+  const els=[...document.querySelectorAll('.hero-inner > div:last-child, .split-inner > div, .radios, .topts, .consent')];
+  els.forEach(e=>e.style.minHeight='');
+  const cur=document.documentElement.lang||'de', max=new Map();
+  for(const l of Object.keys(I18N)){ setLang(l); els.forEach(e=>max.set(e,Math.max(max.get(e)||0,e.offsetHeight))); }
+  setLang(cur); els.forEach(e=>e.style.minHeight=max.get(e)+'px');
+  // Ueberschriften links/rechts gleich hoch, rechte Karte eingeklappt so hoch wie die linke
+  const hs=[...document.querySelectorAll('.split h3')]; hs.forEach(h=>h.style.minHeight='');
+  if(window.innerWidth>760){const hm=Math.max(...hs.map(h=>h.offsetHeight)); hs.forEach(h=>h.style.minHeight=hm+'px');}
+  const w=document.getElementById('exwrap'), cols=document.querySelectorAll('.split-inner > div');
+  if(w.classList.contains('collapsed') && window.innerWidth>760){
+    cols.forEach(c=>c.style.minHeight=''); w.style.maxHeight='';
+    const left=cols[0].offsetHeight, rest=cols[1].offsetHeight-w.offsetHeight;
+    const ch=Math.max(180,left-rest); w.dataset.ch=ch+'px'; w.style.maxHeight=ch+'px';
+  }
+}
+setLang('de');
+window.addEventListener('load',lockHeights);
+let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
+</script>
+
+</body>
+</html>
