@@ -137,7 +137,7 @@
 </head>
 <body>
 
-<div class="banner">Entwurf V6 – wie V5, zusätzlich fürs Handy optimiert. Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Formular öffnet beim Absenden das E-Mail-Programm mit vorausgefüllter Anfrage. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
+<div class="banner">Entwurf V6 – wie V5, zusätzlich fürs Handy optimiert. Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Das Formular sendet die Anfrage direkt. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
 
 <div class="page">
   <header>
@@ -229,11 +229,13 @@
         <input type="checkbox" id="fConsent">
         <span data-i18n="consentTxt">Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.</span>
       </label>
+      <input type="text" id="fRef" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="err" id="formErr" data-i18n="formErr">Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.</div>
       <div class="formfoot">
         <button type="submit" class="btn primary" data-i18n="sendBtn">Anfrage senden</button>
       </div>
-      <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.</div>
+      <div class="err" id="formSendErr" data-i18n="formSendErr">Das Senden hat leider nicht geklappt. Bitte schreiben Sie direkt an edita@svarcaite.de.</div>
+      <div class="ok" id="formOk" data-i18n="formOk">Danke! Ihre Anfrage wurde gesendet.</div>
     </form>
     </div>
   </section>
@@ -288,7 +290,8 @@ const I18N = {
     consentTxt:'Ich habe die Bedingungen (<a href="absageregelung.pdf" target="_blank" rel="noopener">Zahlungs- und 24-Stunden-Absageregelung</a>) gelesen und bestätige, dass keiner der unter „Wann eine Beratung nicht passt" genannten Gründe auf mich zutrifft.',
     formErr:"Bitte Vorname, E-Mail-Adresse angeben und die Bedingungen bestätigen.",
     sendBtn:"Anfrage senden",
-    formOk:'Danke! Ihr E-Mail-Programm sollte sich gerade mit einer vorausgefüllten Anfrage geöffnet haben – bitte dort noch auf „Senden" klicken.',
+    formOk:'Danke! Ihre Anfrage wurde gesendet.',
+    formSendErr:'Das Senden hat leider nicht geklappt. Bitte schreiben Sie direkt an edita@svarcaite.de.',
     impressum:"Impressum", datenschutz:"Datenschutz"
   },
   lt: {
@@ -326,7 +329,8 @@ const I18N = {
     consentTxt:'Perskaičiau sąlygas (<a href="absageregelung-lt.pdf" target="_blank" rel="noopener">apmokėjimo ir 24 valandų atšaukimo tvarką</a>) ir patvirtinu, kad man netaikoma nė viena iš skilties „Kada mano konsultacijos netinka" nurodytų priežasčių.',
     formErr:"Nurodykite vardą, el. paštą ir patvirtinkite sąlygas.",
     sendBtn:"Siųsti užklausą",
-    formOk:'Ačiū! Jūsų el. pašto programa turėjo atsidaryti su iš anksto užpildyta užklausa – prašome ten paspausti „Siųsti".',
+    formOk:'Ačiū! Jūsų užklausa išsiųsta.',
+    formSendErr:'Deja, nepavyko išsiųsti. Prašome parašyti tiesiogiai adresu edita@svarcaite.de.',
     impressum:"Teisinė informacija", datenschutz:"Duomenų apsauga"
   }
 };
@@ -366,11 +370,9 @@ function selectArtAndScroll(value){
 document.getElementById('btnKennenlern').addEventListener('click', ()=> selectArtAndScroll('intro'));
 document.getElementById('btnBeratung').addEventListener('click', ()=> selectArtAndScroll('session'));
 
-// TESTMODUS: Empfänger/CC auf Test-Adressen gesetzt. Für den Live-Betrieb
-// PRAXIS_EMAIL wieder auf 'edita@svarcaite.de' setzen und TEST_MODE auf false.
-const TEST_MODE = true;
-const PRAXIS_EMAIL = TEST_MODE ? 'edituka@gmail.com' : 'edita@svarcaite.de';
-const TEST_CC = 'wolframklug@gmail.com';
+// Das Formular sendet an ein kleines Skript auf dem Server (formular.wolframklug.de).
+// Test-/Live-Empfänger werden dort in config.php gesteuert (test_mode).
+const FORM_ENDPOINT = 'https://wolframklug.de/send.php';
 
 document.getElementById('anfrageForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -394,27 +396,31 @@ document.getElementById('anfrageForm').addEventListener('submit', function(e){
   err.classList.remove('show');
 
   const art = this.querySelector('input[name="art"]:checked');
-  const artLabel = art && art.value === 'session' ? 'Einzelberatung' : 'Kennenlerngespräch';
-  const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]:checked'))
-    .map(cb => cb.closest('label').textContent.trim()).join(', ') || '–';
+  const zKeys = ['vormittags','tagsueber','abends'];
+  const zeiten = Array.from(this.querySelectorAll('.times input[type=checkbox]'))
+    .map((cb,i)=>cb.checked ? zKeys[i] : null).filter(Boolean);
+  const sendErr = document.getElementById('formSendErr');
+  const btn = this.querySelector('button[type=submit]');
+  sendErr.classList.remove('show'); ok.classList.remove('show');
+  btn.disabled = true; btn.style.opacity = '.6';
 
-  const subjectPrefix = TEST_MODE ? '[TEST] ' : '';
-  const subject = `${subjectPrefix}Terminanfrage: ${artLabel} – ${vor.value.trim()}`;
-  const body =
-`${TEST_MODE ? 'DIES IST EIN TEST – keine echte Terminanfrage.\n\n' : ''}Art: ${artLabel}
-Vorname: ${vor.value.trim()}
-E-Mail: ${mail.value.trim()}
-Telefon: ${tel.value.trim() || '–'}
-Bevorzugte Zeit: ${zeiten}
-
-Thema:
-${thema.value.trim() || '–'}`;
-
-  const ccParam = TEST_MODE ? `&cc=${encodeURIComponent(TEST_CC)}` : '';
-  const mailtoLink = `mailto:${PRAXIS_EMAIL}?subject=${encodeURIComponent(subject)}${ccParam}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailtoLink;
-
-  ok.classList.add('show');
+  fetch(FORM_ENDPOINT, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body: JSON.stringify({
+      art: art ? art.value : 'intro',
+      vorname: vor.value.trim(), email: mail.value.trim(), telefon: tel.value.trim(),
+      thema: thema.value.trim(), zeiten: zeiten, consent: true,
+      lang: document.documentElement.lang || 'de',
+      website: document.getElementById('fRef').value
+    })
+  }).then(r=>r.json().catch(()=>({ok:false}))).then(d=>{
+    if(d && d.ok){
+      ok.classList.add('show');
+      this.reset();
+    } else { sendErr.classList.add('show'); }
+  }).catch(()=>{ sendErr.classList.add('show'); })
+    .finally(()=>{ btn.disabled = false; btn.style.opacity = ''; });
 });
 
 // Hoehen beider Sprachen angleichen, damit beim Umschalten nichts springt
