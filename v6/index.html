@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <title>Edita Švarcaitė – Website Entwurf V6 (wie V5, fuers Handy optimiert)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
   :root{
     --navy:#1e3554; --ink:#3a4a63; --mist:#eef3f9; --mist2:#e4ecf6;
     --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff;
@@ -358,6 +358,10 @@ function setLang(lang){
   document.querySelectorAll('.langsw button').forEach(b=>{
     b.classList.toggle('on', b.dataset.lang === lang);
   });
+  document.querySelectorAll('footer a[href^="impressum"], footer a[href^="datenschutz"]').forEach(a=>{
+    const base = a.getAttribute('href').replace('-lt','').replace('.html','');
+    a.setAttribute('href', base + (lang==='lt' ? '-lt' : '') + '.html');
+  });
   setupMore(lang);
 }
 document.querySelectorAll('.langsw button').forEach(b=>{
@@ -447,7 +451,7 @@ function lockHeights(){
     const ch=Math.max(180,left-rest); w.dataset.ch=ch+'px'; w.style.maxHeight=ch+'px';
   }
 }
-setLang('de');
+setLang(location.hash==='#lt'?'lt':'de');
 window.addEventListener('load',lockHeights);
 let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
 </script>

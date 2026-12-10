@@ -3,51 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <title>Datenschutz – Edita Švarcaitė</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
   :root{ --navy:#1e3554; --ink:#3a4a63; --mist:#eef3f9; --mist2:#e4ecf6; --accent:#3d6690; --line:#d7e1ee; --paper:#ffffff; }
   *{box-sizing:border-box}
   body{margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--mist);}
   .banner{background:#fff7e0;color:#6b5000;text-align:center;font-size:13px;padding:8px 16px;border-bottom:1px solid #f0dca0}
   .page{max-width:720px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 40px rgba(30,53,84,.06);padding:44px 40px 60px}
   a{color:var(--accent)}
-  .back{display:inline-block;margin-bottom:28px;font-size:13px;color:var(--accent);text-decoration:none}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+  .back{font-size:13px;color:var(--accent);text-decoration:none}
+  .lang{display:flex;gap:6px;font-size:12.5px;font-weight:600;background:var(--mist2);padding:4px;border-radius:999px}
+  .lang a{color:var(--accent);text-decoration:none;padding:6px 14px;border-radius:999px}
+  .lang a.on{background:var(--navy);color:#fff}
   h1{font-weight:600;font-size:24px;color:var(--navy);margin:0 0 28px}
   h2{font-weight:600;font-size:14px;letter-spacing:.03em;color:var(--navy);text-transform:uppercase;margin:30px 0 8px}
   p{font-size:14.5px;line-height:1.7;margin:0 0 10px}
-  .ph{color:#9aa7bb;font-style:italic}
+  mark.fill{background:#fff176;color:#3a3200;padding:1px 3px;border-radius:3px}
+  @media(max-width:700px){.page{padding:28px 20px 44px}h1{font-size:21px}}
 </style>
 </head>
 <body>
-<div class="banner">Entwurf – einzelne Angaben sind noch mit Edita abzustimmen (kursiv/eckige Klammern). Kein rechtsverbindliches Dokument.</div>
+<div class="banner">Entwurf – gelb markierte Stellen sind von Edita zu ergänzen oder zu prüfen. Kein rechtsverbindliches Dokument; keine Rechtsberatung.</div>
 <div class="page">
-  <a class="back" href="./">← Zurück zur Startseite</a>
+  <div class="top"><a class="back" href="./">← Zurück zur Startseite</a>
+    <div class="lang"><a href="datenschutz.html" class="on">DE</a><a href="datenschutz-lt.html" class="">LT</a></div></div>
   <h1>Datenschutzerklärung</h1>
-  <p style="color:#8291a6;font-size:13px">Gilt, solange diese Website keine Google-Dienste, kein Tracking, keine Social-Media-Einbindungen und keine externen Schriften lädt – dann ist auch kein Cookie-Banner nötig.</p>
-
   <h2>1. Verantwortliche</h2>
   <p>Edita Švarcaitė, Forstweg 7, 63820 Elsenfeld, Telefon: +49 151 29783689, E-Mail: edita@svarcaite.de. Ein Datenschutzbeauftragter ist nicht bestellt, da keine gesetzliche Pflicht besteht.</p>
-
   <h2>2. Hosting und Server-Logdateien</h2>
-  <p>Diese Webseite wird bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, auf Servern in Deutschland betrieben. Mit Hetzner besteht ein Vertrag zur Auftragsverarbeitung. Beim Aufruf der Seite werden technisch notwendige Daten gespeichert: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp. Zweck ist der sichere Betrieb der Webseite; Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Die Logdateien werden nach <span class="ph">[7]</span> Tagen gelöscht.</p>
-
-  <h2>3. Kontaktformular und E-Mail</h2>
-  <p>Wenn Sie mir über das Formular oder per E-Mail schreiben, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, ggf. Telefonnummer, Ihre Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Behandlungsvertrags). Bitte teilen Sie im Formular keine ausführlichen Gesundheitsinformationen mit; diese besprechen wir im Erstgespräch. Die Datenübertragung ist verschlüsselt (HTTPS). Kommt keine Behandlung zustande, lösche ich Ihre Anfrage nach spätestens <span class="ph">[6]</span> Monaten.</p>
-  <p>Beim Absenden des Formulars übermittelt ein Server die Angaben per E-Mail an mich. Der Server wird von Wolfram Klug in meinem Auftrag bei der STRATO AG (Server in Deutschland) betrieben; eine Vereinbarung zur Auftragsverarbeitung <span class="ph">[wird abgeschlossen]</span>. Zur Abwehr von Missbrauch wird Ihre IP-Adresse nicht im Klartext, sondern nur als nicht rückrechenbarer Prüfwert und nur kurzzeitig gespeichert.</p>
-  <p lang="lt" style="border-left:3px solid #d7e1ee;padding-left:12px"><span class="ph">[Lietuvių kalba – Edita prašoma patikrinti]</span><br>Kai išsiunčiate formą, Jūsų duomenys el. paštu perduodami man per serverį. Serverį mano vardu valdo Wolfram Klug (STRATO AG, serveriai Vokietijoje); duomenų tvarkymo sutartis <span class="ph">[bus sudaryta]</span>. Siekiant užkirsti kelią piktnaudžiavimui, Jūsų IP adresas saugomas ne atviru tekstu, o tik kaip negrįžtamas kontrolinis kodas ir tik trumpą laiką. Duomenis naudoju tik Jūsų užklausai atsakyti. Prašome formoje nenurodyti išsamios informacijos apie sveikatą.</p>
-
-  <h2>4. Cookies</h2>
+  <p>Diese Webseite wird über GitHub Pages ausgeliefert (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA; ein Unternehmen von Microsoft). Beim Aufruf der Seite verarbeitet der Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp, um die Seite auszuliefern und sicher zu betreiben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Eine Übermittlung in die USA ist möglich; sie stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Anbieter darunter zertifiziert ist. <mark class="fill">Bitte prüfen: Läuft die Seite beim Livegang noch bei GitHub Pages oder zieht sie auf einen anderen Hoster (z. B. Strato) um? Dann diesen Absatz anpassen, inklusive Vertrag zur Auftragsverarbeitung.</mark></p>
+  <p>Die Logdateien liegen im Verantwortungsbereich des Hosters. <mark class="fill">Speicherdauer laut Hoster einsetzen oder Satz streichen</mark></p>
+  <h2>3. Terminanfrage-Formular und E-Mail</h2>
+  <p>Wenn Sie mir über das Formular oder per E-Mail schreiben, verarbeite ich Ihre Angaben (Vorname, E-Mail-Adresse, ggf. Telefonnummer, bevorzugte Zeit, Ihr Thema), um Ihre Anfrage zu beantworten und einen Termin zu vereinbaren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Behandlungsvertrags). Bitte teilen Sie im Formular keine ausführlichen Gesundheitsinformationen mit; diese besprechen wir im Erstgespräch. Kommt keine Behandlung zustande, lösche ich Ihre Anfrage nach spätestens <mark class="fill">6 – bitte bestätigen</mark> Monaten, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+  <p>Beim Absenden des Formulars übermittelt Ihr Browser die Angaben verschlüsselt (HTTPS) an einen Formular-Server, der sie per E-Mail an mich weiterleitet. Der Server wird von Wolfram Klug in meinem Auftrag bei der STRATO AG (Otto-Ostrowski-Straße 7, 10249 Berlin, Rechenzentren in Deutschland) betrieben. Der Server speichert keine Inhalte Ihrer Anfrage. Zum Schutz vor Missbrauch wird Ihre IP-Adresse nicht im Klartext, sondern nur als nicht rückrechenbarer Prüfwert und höchstens etwa zwei Stunden gespeichert. <mark class="fill">Vereinbarung zur Auftragsverarbeitung (Art. 28 DSGVO) zwischen Edita Švarcaitė und Wolfram Klug – noch abzuschließen</mark></p>
+  <p>An die von Ihnen angegebene E-Mail-Adresse sende ich automatisch eine Bestätigung mit einer Kopie Ihrer Angaben. Bitte beachten Sie, dass E-Mails auf dem Transportweg nicht immer Ende-zu-Ende verschlüsselt sind. Falls Sie die Anfrage nicht gestellt haben, können Sie die Bestätigung ignorieren. <mark class="fill">E-Mail-Postfach: Anbieter von edita@svarcaite.de nennen, falls gewünscht</mark></p>
+  <h2>4. Schriftarten</h2>
+  <p>Die verwendete Schrift (Montserrat) ist auf dieser Webseite selbst gespeichert. Beim Aufruf werden dafür keine Daten an Google oder andere Schriftanbieter übertragen.</p>
+  <h2>5. Cookies</h2>
   <p>Diese Webseite verwendet keine Cookies zu Analyse- oder Werbezwecken und keine Tracking-Dienste.</p>
-
-  <h2>5. Ihre Rechte</h2>
+  <h2>6. Ihre Rechte</h2>
   <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Einwilligung können Sie jederzeit für die Zukunft widerrufen.</p>
-
-  <h2>6. Beschwerderecht</h2>
+  <h2>7. Beschwerderecht</h2>
   <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für mich zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de" target="_blank" rel="noopener">www.lda.bayern.de</a>.</p>
-
-  <h2>7. Stand</h2>
+  <h2>8. Stand</h2>
   <p>Dezember 2026</p>
 </div>
 </body>
