@@ -133,6 +133,7 @@
     footer{flex-direction:column;gap:10px;padding:20px 12px;text-align:center}
     footer a{margin:0 7px}
   }
+#anfrageForm.sent > *:not(#formOk){display:none}
 </style>
 </head>
 <body>
@@ -416,8 +417,9 @@ document.getElementById('anfrageForm').addEventListener('submit', function(e){
     })
   }).then(r=>r.json().catch(()=>({ok:false}))).then(d=>{
     if(d && d.ok){
-      ok.classList.add('show');
       this.reset();
+      this.classList.add('sent');
+      ok.classList.add('show');
     } else { sendErr.classList.add('show'); }
   }).catch(()=>{ sendErr.classList.add('show'); })
     .finally(()=>{ btn.disabled = false; btn.style.opacity = ''; });
