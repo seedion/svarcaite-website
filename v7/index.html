@@ -451,6 +451,7 @@ window.addEventListener('load',lockHeights);
 let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
 
 // Name frei platzieren: ?P=20&S=50  (P = Position in % von links, 0–100, Standard 50; S = Schriftgröße in px, Standard 32)
+// Auf dem Handy (bis 700 px) wird der Name zweizeilig (Vor-/Nachname) und die Schrift passt sich dem freien Platz zwischen Logo und Sprachumschaltung an (S ist dort die Obergrenze).
 (function(){
   const q = new URLSearchParams(location.search), g = k => q.has(k) ? q.get(k) : q.get(k.toLowerCase());
   const hasP = g('P') !== null, hasS = g('S') !== null;
@@ -459,16 +460,38 @@ let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(loc
   if(!isFinite(P)) P = 50; if(!isFinite(S)) S = 32;
   P = Math.min(100, Math.max(0, P)); S = Math.min(120, Math.max(10, S));
   const svg = document.querySelector('.logo-full'), txt = document.getElementById('logoName'), span = document.getElementById('nameMid');
+  const hd = document.querySelector('header'), sw = document.querySelector('.langsw');
   if(!svg || !txt || !span) return;
   txt.remove();
   svg.setAttribute('viewBox', '58 48 294 104');
   svg.setAttribute('aria-hidden', 'true');
   svg.removeAttribute('role'); svg.removeAttribute('aria-label');
-  span.style.display = 'block';
-  span.style.left = P + '%';
-  span.style.transform = 'translate(-' + P + '%,calc(-50% + 0.1em))';
-  span.style.fontSize = S + 'px';
   document.querySelector('.brand').setAttribute('aria-label', 'Edita Švarcaitė');
+  span.style.display = 'block';
+  function place(){
+    const mobile = window.innerWidth <= 700;
+    span.style.lineHeight = '1'; span.style.textAlign = 'center';
+    if(!mobile){
+      span.innerHTML = 'Edita Švarcaitė';
+      span.style.fontSize = S + 'px';
+      span.style.left = P + '%';
+      span.style.transform = 'translate(-' + P + '%,calc(-50% + 0.1em))';
+      return;
+    }
+    span.innerHTML = 'Edita<br>Švarcaitė';
+    const h = hd.getBoundingClientRect(), l = svg.getBoundingClientRect(), r = sw.getBoundingClientRect();
+    const gapL = l.right - h.left + 10, gw = (r.left - h.left - 10) - gapL;
+    span.style.transform = 'none'; span.style.left = '0px'; span.style.fontSize = '100px';
+    const w100 = span.getBoundingClientRect().width;
+    const f = Math.max(8, Math.min(S, gw / w100 * 100, l.height * 0.46));
+    span.style.fontSize = f + 'px';
+    const wN = span.getBoundingClientRect().width;
+    span.style.left = (gapL + (P / 100) * Math.max(0, gw - wN)) + 'px';
+    span.style.transform = 'translateY(calc(-50% + 0.1em))';
+  }
+  place();
+  window.addEventListener('resize', place);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
 
