@@ -466,7 +466,7 @@ let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(loc
   svg.removeAttribute('role'); svg.removeAttribute('aria-label');
   span.style.display = 'block';
   span.style.left = P + '%';
-  span.style.transform = 'translate(-' + P + '%,-50%)';
+  span.style.transform = 'translate(-' + P + '%,calc(-50% + 0.1em))';
   span.style.fontSize = S + 'px';
   document.querySelector('.brand').setAttribute('aria-label', 'Edita Švarcaitė');
 })();
