@@ -18,9 +18,9 @@
   :root{--photo:200px;--gap:36px}
   header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;background:var(--paper);position:relative;border-bottom:1px solid var(--line)}
   @media(max-width:980px){header{padding-left:20px;padding-right:20px}}
-  .brand{display:grid;grid-template-columns:var(--photo) 1fr;column-gap:var(--gap);align-items:center;flex:1;min-width:0;margin-right:16px}
-  .logo-box{display:flex;align-items:center;justify-content:center;width:var(--photo);height:64px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .brand .logo-full{height:40px;width:auto;display:block}
+  .brand{display:grid;grid-template-columns:minmax(var(--photo),max-content) 1fr;column-gap:var(--gap);align-items:center;flex:1;min-width:0;margin-right:16px}
+  .logo-box{display:flex;align-items:center;justify-content:center;min-width:var(--photo);height:calc(var(--logo-h,40px) + 24px);padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .brand .logo-full{height:var(--logo-h,40px);width:auto;display:block}
   .brand-text{min-width:0}
   .brand .name{font-weight:400;font-size:var(--name-size,34px);color:var(--navy);line-height:1.1;letter-spacing:0;white-space:nowrap}
   .brand .subtitle{font-size:calc(var(--name-size,34px)*.38);font-weight:500;color:var(--navy);text-transform:none;letter-spacing:0;margin-top:.5em;white-space:nowrap}
@@ -114,8 +114,8 @@
     .banner{font-size:12px;padding:8px 14px;line-height:1.45}
     header{padding:12px 6px}
     .brand{display:flex;align-items:center;gap:10px;margin-right:8px}
-    .logo-box{width:auto;height:auto;padding:7px 9px;border-radius:8px;flex:none}
-    .brand .logo-full{height:24px}
+    .logo-box{min-width:0;width:auto;height:auto;padding:7px 9px;border-radius:8px;flex:none}
+    .brand .logo-full{height:var(--logo-h,24px)}
     .brand .name{font-size:var(--name-size,clamp(16px,5.2vw,22px))}
     .brand .subtitle{font-size:calc(var(--name-size,clamp(16px,5.2vw,22px))*.5);white-space:normal;width:0;min-width:100%;line-height:1.25;margin-top:.3em}
     .brand-text.abs{width:max-content}
@@ -459,29 +459,33 @@ setLang(location.hash==='#lt'?'lt':'de');
 window.addEventListener('load',lockHeights);
 let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
 
+// Logo-Größe: ?L=60 (Höhe des Logo-Zeichens in px, 10–150, Standard 40; auf dem Handy automatisch begrenzt).
 // Name einstellen: ?S=40 (Schriftgröße des Namens in px, 10–120) und ?P=30 (Position in % von links, 0–100). Beides optional.
 // Ohne P bleibt der Name auf der Textlinie, mit P wird er in der Kopfzeile frei platziert.
 // Auf dem Handy (bis 700 px) sind S und P nur Wunschwerte: die Schrift passt sich dem freien Platz zwischen Logo und Sprachumschaltung an.
 (function(){
   const q = new URLSearchParams(location.search), g = k => q.has(k) ? q.get(k) : q.get(k.toLowerCase());
-  let P = parseFloat(g('P')), S = parseFloat(g('S'));
-  const hasP = isFinite(P), hasS = isFinite(S);
-  if(!hasP && !hasS) return;
+  let P = parseFloat(g('P')), S = parseFloat(g('S')), L = parseFloat(g('L'));
+  const hasP = isFinite(P), hasS = isFinite(S), hasL = isFinite(L);
+  if(!hasP && !hasS && !hasL) return;
   if(hasP) P = Math.min(100, Math.max(0, P));
   if(hasS) S = Math.min(120, Math.max(10, S));
+  if(hasL) L = Math.min(150, Math.max(10, L));
   const hd = document.getElementById('hdr'), brand = document.getElementById('brand'), bt = document.getElementById('brandText'),
         logo = brand.querySelector('.logo-box'), sw = hd.querySelector('.langsw'), nm = bt.querySelector('.name');
   function place(){
     const mobile = window.innerWidth <= 700;
-    brand.style.removeProperty('--name-size');
+    brand.style.removeProperty('--name-size'); brand.style.removeProperty('--logo-h');
     bt.classList.toggle('abs', hasP);
     bt.style.left = ''; bt.style.transform = '';
     if(!mobile){
+      if(hasL) brand.style.setProperty('--logo-h', L + 'px');
       if(hasS) brand.style.setProperty('--name-size', S + 'px');
       if(hasP){ bt.style.left = P + '%'; bt.style.transform = 'translate(-' + P + '%,-50%)'; }
       return;
     }
     // Handy: Schrift auf freien Platz begrenzen
+    if(hasL){ const avail = sw.getBoundingClientRect().left - brand.getBoundingClientRect().left - 8; brand.style.setProperty('--logo-h', Math.max(10, Math.min(L, (avail - 120) / 2.83)) + 'px'); }
     const h = hd.getBoundingClientRect(), l = logo.getBoundingClientRect(), r = sw.getBoundingClientRect();
     const gapL = l.right - h.left + 10, gw = (r.left - h.left - 10) - gapL;
     brand.style.setProperty('--name-size', '100px');
