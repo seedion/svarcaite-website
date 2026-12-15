@@ -148,7 +148,7 @@
 </head>
 <body>
 
-<div class="banner">Entwurf V8 – neuer Kopf (Name groß, Untertitel, Rahmen-Logo), Foto so hoch wie der Textblock; Name per ?S=… (Größe) und ?P=… (Position) einstellbar. Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Das Formular sendet die Anfrage direkt. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
+<div class="banner">Entwurf V8 – neuer Kopf (Name groß, Untertitel, Rahmen-Logo), Foto so hoch wie der Textblock; Name, Logo und Buttons per ?S= ?P= ?L= ?B= einstellbar (Standard: L=60, S=34, P=34). Platzhaltertexte (eckige Klammern), zum gemeinsamen Durchgehen. Das Formular sendet die Anfrage direkt. <strong>Testmodus aktiv:</strong> Anfragen gehen testweise an edituka@gmail.com (CC wolframklug@gmail.com), nicht an Edita.</div>
 
 <div class="page">
   <header id="hdr">
@@ -459,51 +459,51 @@ setLang(location.hash==='#lt'?'lt':'de');
 window.addEventListener('load',lockHeights);
 let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(lockHeights,200);});
 
-// Umschalter rechts (LT/DE): ?B=16 (Schriftgröße der Buttons in px, 6–40, Standard 12,5; auf dem Handy höchstens 36 % der Kopfbreite).
-// Logo-Größe: ?L=60 (Höhe des Logo-Zeichens in px, 10–150, Standard 40; auf dem Handy automatisch begrenzt).
-// Name einstellen: ?S=40 (Schriftgröße des Namens in px, 10–120) und ?P=30 (Position in % von links, 0–100). Beides optional.
-// Ohne P bleibt der Name auf der Textlinie, mit P wird er in der Kopfzeile frei platziert.
-// Auf dem Handy (bis 700 px) sind S und P nur Wunschwerte: die Schrift passt sich dem freien Platz zwischen Logo und Sprachumschaltung an.
+// Einstellbar per Adresse (alle optional, mit & verbinden, z. B. ?B=16&L=60&S=34&P=34):
+//   S = Größe des Namens in px (10–120), Standard 34
+//   P = Position des Namens in % von links (0–100), Standard 34
+//   L = Höhe des Logo-Zeichens in px (10–150), Standard 60 (Handy: 24)
+//   B = Schriftgröße der LT/DE-Buttons in px (6–40), Standard 12,5
+// Auf dem Handy (bis 700 px) werden Name, Logo und Buttons automatisch so begrenzt, dass nichts überlappt.
 (function(){
   const q = new URLSearchParams(location.search), g = k => q.has(k) ? q.get(k) : q.get(k.toLowerCase());
   let P = parseFloat(g('P')), S = parseFloat(g('S')), L = parseFloat(g('L')), B = parseFloat(g('B'));
   const hasP = isFinite(P), hasS = isFinite(S), hasL = isFinite(L), hasB = isFinite(B);
-  if(hasP) P = Math.min(100, Math.max(0, P));
-  if(hasS) S = Math.min(120, Math.max(10, S));
-  if(hasL) L = Math.min(150, Math.max(10, L));
+  const Pd = hasP ? Math.min(100, Math.max(0, P)) : 34;
+  const Sd = hasS ? Math.min(120, Math.max(10, S)) : 34;
+  const Ld = hasL ? Math.min(150, Math.max(10, L)) : 60;
   if(hasB) B = Math.min(40, Math.max(6, B));
-  const hd = document.getElementById('hdr'), brand = document.getElementById('brand'), bt = document.getElementById('brandText'),
-        logo = brand.querySelector('.logo-box'), sw = hd.querySelector('.langsw'), nm = bt.querySelector('.name');
+  const svg = document.querySelector('.logo-full'), hd = document.getElementById('hdr'), brand = document.getElementById('brand'),
+        bt = document.getElementById('brandText'), logo = brand.querySelector('.logo-box'), sw = hd.querySelector('.langsw'), nm = bt.querySelector('.name');
+  if(!svg || !bt) return;
+  bt.classList.add('abs');
   function place(){
     const mobile = window.innerWidth <= 700;
     brand.style.removeProperty('--name-size'); brand.style.removeProperty('--logo-h'); hd.style.removeProperty('--sw-size');
+    bt.style.left = ''; bt.style.transform = '';
     if(hasB){
       hd.style.setProperty('--sw-size', B + 'px');
       if(mobile){ const w = sw.getBoundingClientRect().width, max = hd.getBoundingClientRect().width * 0.36; if(w > max) hd.style.setProperty('--sw-size', (B * max / w) + 'px'); }
     }
-    bt.classList.toggle('abs', hasP);
-    bt.style.left = ''; bt.style.transform = '';
     if(!mobile){
-      if(hasL) brand.style.setProperty('--logo-h', L + 'px');
-      if(hasS) brand.style.setProperty('--name-size', S + 'px');
-      if(hasP){ bt.style.left = P + '%'; bt.style.transform = 'translate(-' + P + '%,-50%)'; }
+      brand.style.setProperty('--logo-h', Ld + 'px');
+      brand.style.setProperty('--name-size', Sd + 'px');
+      bt.style.left = Pd + '%'; bt.style.transform = 'translate(-' + Pd + '%,-50%)';
       return;
     }
-    // Handy: Schrift auf freien Platz begrenzen
-    if(hasL){ const avail = sw.getBoundingClientRect().left - brand.getBoundingClientRect().left - 8; brand.style.setProperty('--logo-h', Math.max(10, Math.min(L, (avail - 120) / 2.83)) + 'px'); }
+    // Handy: Logo, dann Schrift auf freien Platz begrenzen
+    if(hasL){ const avail = sw.getBoundingClientRect().left - brand.getBoundingClientRect().left - 8; brand.style.setProperty('--logo-h', Math.max(10, Math.min(Ld, (avail - 120) / 2.83)) + 'px'); }
     const h = hd.getBoundingClientRect(), l = logo.getBoundingClientRect(), r = sw.getBoundingClientRect();
     const gapL = l.right - h.left + 10, gw = (r.left - h.left - 10) - gapL;
     brand.style.setProperty('--name-size', '100px');
     bt.style.left = '0px'; bt.style.transform = 'none';
     const rg = document.createRange(); rg.selectNodeContents(nm); const w100 = rg.getBoundingClientRect().width || 1;
     const def = Math.min(22, Math.max(16, window.innerWidth * 0.052));
-    const f = Math.max(10, Math.min(hasS ? S : def, gw / w100 * 100));
+    const f = Math.max(10, Math.min(hasS ? Sd : def, gw / w100 * 100));
     brand.style.setProperty('--name-size', f + 'px');
-    if(hasP){
-      const wN = bt.getBoundingClientRect().width;
-      bt.style.left = (gapL + (P / 100) * Math.max(0, gw - wN)) + 'px';
-      bt.style.transform = 'translateY(-50%)';
-    }
+    const wN = bt.getBoundingClientRect().width;
+    bt.style.left = (gapL + (Pd / 100) * Math.max(0, gw - wN)) + 'px';
+    bt.style.transform = 'translateY(-50%)';
   }
   place();
   window.addEventListener('resize', place);
