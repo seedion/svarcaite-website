@@ -489,17 +489,19 @@ let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(loc
       brand.style.setProperty('--logo-h', Ld + 'px');
       brand.style.setProperty('--name-size', Sd + 'px');
       bt.style.left = Pd + '%'; bt.style.transform = 'translate(-' + Pd + '%,-50%)';
-      return;
+      const a = bt.getBoundingClientRect(), b2 = logo.getBoundingClientRect(), c = sw.getBoundingClientRect();
+      if(a.left >= b2.right + 8 && a.right <= c.left - 8) return;   // passt: Wunschwerte übernehmen
+      // zu eng (schmales Browserfenster): wie auf dem Handy in die Lücke zwischen Logo und Buttons einpassen
     }
-    // Handy: Logo, dann Schrift auf freien Platz begrenzen
-    if(hasL){ const avail = sw.getBoundingClientRect().left - brand.getBoundingClientRect().left - 8; brand.style.setProperty('--logo-h', Math.max(10, Math.min(Ld, (avail - 120) / 2.83)) + 'px'); }
+    // Logo begrenzen, damit dem Namen Platz bleibt
+    if(hasL || !mobile){ const avail = sw.getBoundingClientRect().left - brand.getBoundingClientRect().left - 8; brand.style.setProperty('--logo-h', Math.max(10, Math.min(Ld, (avail - 120) / 2.83)) + 'px'); }
     const h = hd.getBoundingClientRect(), l = logo.getBoundingClientRect(), r = sw.getBoundingClientRect();
     const gapL = l.right - h.left + 10, gw = (r.left - h.left - 10) - gapL;
     brand.style.setProperty('--name-size', '100px');
     bt.style.left = '0px'; bt.style.transform = 'none';
-    const rg = document.createRange(); rg.selectNodeContents(nm); const w100 = rg.getBoundingClientRect().width || 1;
-    const def = Math.min(22, Math.max(16, window.innerWidth * 0.052));
-    const f = Math.max(10, Math.min(hasS ? Sd : def, gw / w100 * 100));
+    const w100 = bt.getBoundingClientRect().width || 1;
+    const def = mobile ? Math.min(22, Math.max(16, window.innerWidth * 0.052)) : 34;
+    const f = Math.max(10, Math.min((hasS || !mobile) ? Sd : def, gw / w100 * 100));
     brand.style.setProperty('--name-size', f + 'px');
     const wN = bt.getBoundingClientRect().width;
     bt.style.left = (gapL + (Pd / 100) * Math.max(0, gw - wN)) + 'px';
